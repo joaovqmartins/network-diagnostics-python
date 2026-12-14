@@ -1,0 +1,21 @@
+09:43:25.751 [SERVIDOR] escutando udp/127.0.0.1:9100 perder=[2] atrasar={4: 1.5}
+09:43:26.258 [SERVIDOR] RECEBIDO id=1 tentativa=1 payload='leitura-sensor-1' -> PROCESSADO
+09:43:26.258 [SERVIDOR] ACK id=1 enviado
+09:43:26.508 [SERVIDOR] RECEBIDO id=2 tentativa=1 -> DESCARTADO (perda simulada)
+09:43:27.510 [SERVIDOR] RECEBIDO id=2 tentativa=2 payload='leitura-sensor-2' -> PROCESSADO
+09:43:27.510 [SERVIDOR] ACK id=2 enviado
+09:43:27.760 [SERVIDOR] RECEBIDO id=3 tentativa=1 payload='leitura-sensor-3' -> PROCESSADO
+09:43:27.760 [SERVIDOR] ACK id=3 enviado
+09:43:28.011 [SERVIDOR] RECEBIDO id=4 tentativa=1 payload='leitura-sensor-4' -> PROCESSADO
+09:43:28.011 [SERVIDOR] ACK id=4 sera enviado com atraso de 1.5s (simula ACK lento)
+09:43:29.012 [SERVIDOR] RECEBIDO id=4 tentativa=2 -> DUPLICATA (ja processado; so reenvia ACK)
+09:43:29.012 [SERVIDOR] ACK id=4 enviado
+09:43:29.263 [SERVIDOR] RECEBIDO id=5 tentativa=1 payload='leitura-sensor-5' -> PROCESSADO
+09:43:29.263 [SERVIDOR] ACK id=5 enviado
+09:43:29.512 [SERVIDOR] ACK id=4 (atrasado) enviado
+09:43:29.514 [SERVIDOR] RECEBIDO id=6 tentativa=1 payload='leitura-sensor-6' -> PROCESSADO
+09:43:29.514 [SERVIDOR] ACK id=6 enviado
+09:43:29.764 [SERVIDOR] RECEBIDO id=7 tentativa=1 payload='leitura-sensor-7' -> PROCESSADO
+09:43:29.764 [SERVIDOR] ACK id=7 enviado
+09:43:30.015 [SERVIDOR] fim solicitado pelo cliente
+09:43:30.015 [SERVIDOR] total processado (sem duplicatas): 7 mensagens

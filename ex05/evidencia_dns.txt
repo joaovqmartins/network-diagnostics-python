@@ -1,0 +1,16 @@
+Resolver(es) configurado(s): ['203.0.113.53', '10.255.255.53']
+A    pypi.org: ['151.101.0.223', '151.101.128.223', '151.101.192.223', '151.101.64.223']  TTL=30s  tempo=2.3ms  servidor=203.0.113.53
+     cadeia de resposta: ['pypi.org. A']
+AAAA pypi.org: NoAnswer (dominio existe, sem registro deste tipo)
+
+=== Comparacao DNS x IP efetivamente conectado pelo curl ===
+trace_sem_redirect.txt     GET /project/dnspython/      porta 80   -> 151.101.64.223 (IPv4) : PRESENTE no DNS
+trace_com_redirect.txt     GET /project/dnspython/      porta 80   -> 151.101.64.223 (IPv4) : PRESENTE no DNS
+trace_com_redirect.txt     GET /project/dnspython/      porta 443  -> 151.101.64.223 (IPv4) : PRESENTE no DNS
+
+=== Conclusoes ===
+IPs do DNS (A)        : 4 -> ['151.101.0.223', '151.101.128.223', '151.101.192.223', '151.101.64.223']
+IPs do DNS (AAAA)     : 0 -> NoAnswer (dominio existe, sem registro deste tipo)
+IPs usados pelo curl  : ['151.101.64.223']
+Todos os IPs usados pertencem ao conjunto DNS? True
+IPs do DNS nao usados : ['151.101.0.223', '151.101.128.223', '151.101.192.223'] (curl usa o primeiro endereco que conecta; os demais ficam como fallback)

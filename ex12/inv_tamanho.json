@@ -1,0 +1,5 @@
+{
+  "status": "erro",
+  "codigo": "REQUISICAO_INVALIDA",
+  "detalhe": "requisicao excede 4096 bytes"
+}

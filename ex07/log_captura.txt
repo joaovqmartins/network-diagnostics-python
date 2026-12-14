@@ -1,0 +1,2 @@
+[CAPTURA] iface=lo filtro='tcp port 9009' tempo=14s
+[CAPTURA] 82 pacotes gravados em ex7.pcap

@@ -1,0 +1,64 @@
+######## CENARIO A: perda do 1o envio do id=2 e ACK lento (1.5s) do id=4; timeout=1.0s ########
+----- LOG DO CLIENTE -----
+09:43:26.257 [CLIENTE ] destino=('127.0.0.1', 9100) timeout=1.0s max_tentativas=4
+09:43:26.258 [CLIENTE ] ENVIO ORIGINAL id=1 tentativa=1/4
+09:43:26.258 [CLIENTE ] ACK RECEBIDO id=1 (tentativa 1, rtt=0.4 ms)
+09:43:26.508 [CLIENTE ] ENVIO ORIGINAL id=2 tentativa=1/4
+09:43:27.509 [CLIENTE ] TIMEOUT id=2 tentativa=1 (1.0s sem ACK)
+09:43:27.509 [CLIENTE ] RETRANSMISSAO  id=2 tentativa=2/4
+09:43:27.510 [CLIENTE ] ACK RECEBIDO id=2 (tentativa 2, rtt=0.4 ms)
+09:43:27.760 [CLIENTE ] ENVIO ORIGINAL id=3 tentativa=1/4
+09:43:27.760 [CLIENTE ] ACK RECEBIDO id=3 (tentativa 1, rtt=0.3 ms)
+09:43:28.011 [CLIENTE ] ENVIO ORIGINAL id=4 tentativa=1/4
+09:43:29.012 [CLIENTE ] TIMEOUT id=4 tentativa=1 (1.0s sem ACK)
+09:43:29.012 [CLIENTE ] RETRANSMISSAO  id=4 tentativa=2/4
+09:43:29.012 [CLIENTE ] ACK RECEBIDO id=4 (tentativa 2, rtt=0.3 ms)
+09:43:29.263 [CLIENTE ] ENVIO ORIGINAL id=5 tentativa=1/4
+09:43:29.263 [CLIENTE ] ACK RECEBIDO id=5 (tentativa 1, rtt=0.3 ms)
+09:43:29.513 [CLIENTE ] ENVIO ORIGINAL id=6 tentativa=1/4
+09:43:29.513 [CLIENTE ] ignorado (ACK fora de ordem/atrasado): {'tipo': 'ACK', 'id': 4}
+09:43:29.514 [CLIENTE ] ACK RECEBIDO id=6 (tentativa 1, rtt=0.4 ms)
+09:43:29.764 [CLIENTE ] ENVIO ORIGINAL id=7 tentativa=1/4
+09:43:29.764 [CLIENTE ] ACK RECEBIDO id=7 (tentativa 1, rtt=0.4 ms)
+09:43:30.015 [CLIENTE ] ENVIO ORIGINAL id=0 tentativa=1/4
+09:43:30.015 [CLIENTE ] ACK RECEBIDO id=0 (tentativa 1, rtt=0.4 ms)
+09:43:30.015 [CLIENTE ] RESUMO {'entregues': 7, 'retransmissoes': 2, 'falhas': 0}
+----- LOG DO SERVIDOR -----
+09:43:25.751 [SERVIDOR] escutando udp/127.0.0.1:9100 perder=[2] atrasar={4: 1.5}
+09:43:26.258 [SERVIDOR] RECEBIDO id=1 tentativa=1 payload='leitura-sensor-1' -> PROCESSADO
+09:43:26.258 [SERVIDOR] ACK id=1 enviado
+09:43:26.508 [SERVIDOR] RECEBIDO id=2 tentativa=1 -> DESCARTADO (perda simulada)
+09:43:27.510 [SERVIDOR] RECEBIDO id=2 tentativa=2 payload='leitura-sensor-2' -> PROCESSADO
+09:43:27.510 [SERVIDOR] ACK id=2 enviado
+09:43:27.760 [SERVIDOR] RECEBIDO id=3 tentativa=1 payload='leitura-sensor-3' -> PROCESSADO
+09:43:27.760 [SERVIDOR] ACK id=3 enviado
+09:43:28.011 [SERVIDOR] RECEBIDO id=4 tentativa=1 payload='leitura-sensor-4' -> PROCESSADO
+09:43:28.011 [SERVIDOR] ACK id=4 sera enviado com atraso de 1.5s (simula ACK lento)
+09:43:29.012 [SERVIDOR] RECEBIDO id=4 tentativa=2 -> DUPLICATA (ja processado; so reenvia ACK)
+09:43:29.012 [SERVIDOR] ACK id=4 enviado
+09:43:29.263 [SERVIDOR] RECEBIDO id=5 tentativa=1 payload='leitura-sensor-5' -> PROCESSADO
+09:43:29.263 [SERVIDOR] ACK id=5 enviado
+09:43:29.512 [SERVIDOR] ACK id=4 (atrasado) enviado
+09:43:29.514 [SERVIDOR] RECEBIDO id=6 tentativa=1 payload='leitura-sensor-6' -> PROCESSADO
+09:43:29.514 [SERVIDOR] ACK id=6 enviado
+09:43:29.764 [SERVIDOR] RECEBIDO id=7 tentativa=1 payload='leitura-sensor-7' -> PROCESSADO
+09:43:29.764 [SERVIDOR] ACK id=7 enviado
+09:43:30.015 [SERVIDOR] fim solicitado pelo cliente
+09:43:30.015 [SERVIDOR] total processado (sem duplicatas): 7 mensagens
+
+######## CENARIO B: servidor fora do ar -> retransmissao limitada (timeout=0.5s, max=3) ########
+09:43:30.061 [CLIENTE ] destino=('127.0.0.1', 9101) timeout=0.5s max_tentativas=3
+09:43:30.061 [CLIENTE ] ENVIO ORIGINAL id=1 tentativa=1/3
+09:43:30.061 [CLIENTE ] ICMP port unreachable para id=1 (servidor fora do ar)
+09:43:30.561 [CLIENTE ] TIMEOUT id=1 tentativa=1 (0.5s sem ACK)
+09:43:30.561 [CLIENTE ] RETRANSMISSAO  id=1 tentativa=2/3
+09:43:30.561 [CLIENTE ] ICMP port unreachable para id=1 (servidor fora do ar)
+09:43:31.061 [CLIENTE ] TIMEOUT id=1 tentativa=2 (0.5s sem ACK)
+09:43:31.061 [CLIENTE ] RETRANSMISSAO  id=1 tentativa=3/3
+09:43:31.061 [CLIENTE ] ICMP port unreachable para id=1 (servidor fora do ar)
+09:43:31.561 [CLIENTE ] TIMEOUT id=1 tentativa=3 (0.5s sem ACK)
+09:43:31.562 [CLIENTE ] FALHA DEFINITIVA id=1: 3 tentativas esgotadas
+09:43:31.562 [CLIENTE ] RESUMO {'entregues': 0, 'retransmissoes': 0, 'falhas': 1}
+
+######## CENARIO C: validacao de parametros ########
+cliente_udp.py: error: timeout deve ser > 0 e max-tentativas >= 1

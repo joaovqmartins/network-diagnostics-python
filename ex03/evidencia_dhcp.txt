@@ -1,0 +1,40 @@
+### 1. Arquivos de lease dos clientes DHCP conhecidos
+total 8
+drwxr-xr-x  2 root root 4096 Apr 22  2024 .
+drwxr-xr-x 35 root root 4096 Dec 14 09:36 ..
+ls: cannot access '/run/systemd/netif/leases': No such file or directory
+
+### 2. Processos cliente DHCP em execucao
+(nenhum cliente DHCP em execucao)
+
+### 3. Origem do endereco (proto da rota / flags do endereco)
+4: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1400 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 02:fc:00:00:00:01 brd ff:ff:ff:ff:ff:ff promiscuity 0  allmulti 0 minmtu 68 maxmtu 65535 numtxqueues 1 numrxqueues 1 gso_max_size 65536 gso_max_segs 65535 tso_max_size 65536 tso_max_segs 65535 gro_max_size 65536 parentbus virtio parentdev virtio7 
+    inet 192.0.2.2/24 brd 192.0.2.255 scope global eth0
+       valid_lft forever preferred_lft forever
+(rotas com 'proto dhcp': 0)
+
+### 4. Configuracao em tempo de boot (kernel cmdline / IP-Config)
+(sem ip= na cmdline)
+#MANUAL
+
+### 5. Logs
+-- No entries --
+(fim dos logs)
+
+### 6. Parametros efetivamente em uso (equivalentes as opcoes DHCP)
+opt 1  subnet-mask  : 192.0.2.2/24
+opt 3  router       : 192.0.2.1
+opt 6  dns-servers  : 203.0.113.53 10.255.255.53 
+opt 15 domain-name  : 
+opt 26 MTU          : 1400
+
+### 7. Simulacao do impacto: DNS ausente (resolv.conf vazio, restaurado em seguida)
++ getent hosts pypi.org (sem DNS)  -> '' rc=2
++ curl por IP 151.101.0.223:443   -> TCP OK (rede funciona, so nomes falham)
++ restaurado: 151.101.192.223 pypi.org
+
+### 8. Simulacao do impacto: gateway ausente (rota default removida, restaurada em seguida)
++ ip route get 1.1.1.1 -> RTNETLINK answers: Network is unreachable
++ ping rede local gw   -> 192.0.2.1 dev eth0 src 192.0.2.2 uid 0 
++ restaurado: default via 192.0.2.1 dev eth0 

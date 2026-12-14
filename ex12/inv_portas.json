@@ -1,0 +1,5 @@
+{
+  "status": "erro",
+  "codigo": "REQUISICAO_INVALIDA",
+  "detalhe": "faixa 1-65535 fora do limite (1..65535, no maximo 1024 portas)"
+}

@@ -1,0 +1,5 @@
+{
+  "status": "erro",
+  "codigo": "REQUISICAO_INVALIDA",
+  "detalhe": "JSON malformado: Expecting property name enclosed in double quotes"
+}

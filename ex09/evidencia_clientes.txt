@@ -1,0 +1,30 @@
+curl http://127.0.0.1:8088/saude                           -> 200  {"status": "ok", "itens": 2, "threads": 2}
+curl http://127.0.0.1:8088/saude                           -> 200  {"status": "ok", "itens": 2, "threads": 2}
+curl http://127.0.0.1:8088/saude                           -> 200  {"status": "ok", "itens": 2, "threads": 2}
+curl http://127.0.0.1:8088/                                -> 200  <h1>DR4 Socket HTTP</h1><p>/saude /hora /itens /eco</p>
+curl http://127.0.0.1:8088/hora                            -> 200  {"utc": "2026-12-14T12:44:39.323224+00:00"}
+curl http://127.0.0.1:8088/itens                           -> 200  [{"id": 1, "nome": "switch"}, {"id": 2, "nome": "roteador"}]
+curl http://127.0.0.1:8088/itens                           -> 200  [{"id": 1, "nome": "switch"}, {"id": 2, "nome": "roteador"}]
+curl http://127.0.0.1:8088/itens/1                         -> 200  {"id": 1, "nome": "switch"}
+curl -X POST -H Content-Type: application/json -d {"nome":"firewall"} http://127.0.0.1:8088/itens -> 201  {"id": 3, "nome": "firewall"}
+curl -X POST -H Content-Type: application/json -d {"nome": http://127.0.0.1:8088/itens -> 400  {"erro": "Bad Request", "detalhe": "JSON invalido: Expecting value"}
+curl -X POST -H Content-Type: text/plain -d x http://127.0.0.1:8088/itens -> 415  {"erro": "Unsupported Media Type", "detalhe": "Content-Type deve ser application/json"}
+curl -X POST -H Content-Type: application/json -d {"ping":1} http://127.0.0.1:8088/eco -> 200  {"recebido": {"ping": 1}}
+curl -X DELETE http://127.0.0.1:8088/itens/2               -> 204  
+curl -X DELETE http://127.0.0.1:8088/itens/99              -> 404  {"erro": "Not Found", "detalhe": "item 99 inexistente"}
+curl -X DELETE http://127.0.0.1:8088/saude                 -> 405  {"erro": "Method Not Allowed", "detalhe": "DELETE nao permitido em /saude"}
+curl -X PUT http://127.0.0.1:8088/hora                     -> 411  {"erro": "Length Required", "detalhe": "Content-Length obrigatorio"}
+curl -X FOO http://127.0.0.1:8088/itens                    -> 501  {"erro": "Not Implemented", "detalhe": "metodo FOO nao implementado"}
+curl -X BREW http://127.0.0.1:8088/                        -> 501  {"erro": "Not Implemented", "detalhe": "metodo BREW nao implementado"}
+curl -X POST -H Content-Type: application/json --data-binary @/dev/fd/63 http://127.0.0.1:8088/eco -> 413  {"erro": "Payload Too Large", "detalhe": "corpo de 9000 bytes excede 8192"}
+raw: GET / HTTP/1.1 (sem Host)                             -> HTTP/1.1 400 Bad Request
+raw: lixo binario                                          -> HTTP/1.1 400 Bad Request
+raw: GET / HTTP/2.0                                        -> HTTP/1.1 505 HTTP Version Not Supported
+--- simulacao de varredura (scanner) ---
+curl -A scanner/0.1 http://127.0.0.1:8088/admin            -> 404  {"erro": "Not Found", "detalhe": "rota /admin nao encontrada"}
+curl -A scanner/0.1 http://127.0.0.1:8088/.env             -> 404  {"erro": "Not Found", "detalhe": "rota /.env nao encontrada"}
+curl -A scanner/0.1 http://127.0.0.1:8088/wp-login.php     -> 404  {"erro": "Not Found", "detalhe": "rota /wp-login.php nao encontrada"}
+curl -A scanner/0.1 http://127.0.0.1:8088/phpmyadmin       -> 404  {"erro": "Not Found", "detalhe": "rota /phpmyadmin nao encontrada"}
+curl -A scanner/0.1 http://127.0.0.1:8088/config.json      -> 404  {"erro": "Not Found", "detalhe": "rota /config.json nao encontrada"}
+curl -A scanner/0.1 http://127.0.0.1:8088/.git/HEAD        -> 404  {"erro": "Not Found", "detalhe": "rota /.git/HEAD nao encontrada"}
+curl -A scanner/0.1 http://127.0.0.1:8088/backup.zip       -> 404  {"erro": "Not Found", "detalhe": "rota /backup.zip nao encontrada"}

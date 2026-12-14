@@ -1,0 +1,31 @@
+[CAPTURA] iface=lo filtro='tcp port 8088' tempo=12s
+[CAPTURA] 576 pacotes (com duplicacao do loopback) -> 29 transacoes HTTP
+  :47104  GET /saude HTTP/1.1                                     -> 200
+  :47106  GET /saude HTTP/1.1                                     -> 200
+  :47118  GET /saude HTTP/1.1                                     -> 200
+  :47130  GET / HTTP/1.1                                          -> 200
+  :47132  GET /hora HTTP/1.1                                      -> 200
+  :47138  GET /itens HTTP/1.1                                     -> 200
+  :47150  GET /itens HTTP/1.1                                     -> 200
+  :47160  GET /itens/1 HTTP/1.1                                   -> 200
+  :47170  POST /itens HTTP/1.1                                    -> 201
+  :47178  POST /itens HTTP/1.1                                    -> 400
+  :47186  POST /itens HTTP/1.1                                    -> 415
+  :47190  POST /eco HTTP/1.1                                      -> 200
+  :47192  DELETE /itens/2 HTTP/1.1                                -> 204
+  :47208  DELETE /itens/99 HTTP/1.1                               -> 404
+  :47218  DELETE /saude HTTP/1.1                                  -> 405
+  :47220  PUT /hora HTTP/1.1                                      -> 411
+  :47236  FOO /itens HTTP/1.1                                     -> 501
+  :47252  BREW / HTTP/1.1                                         -> 501
+  :47256  POST /eco HTTP/1.1                                      -> 413
+  :47268  GET / HTTP/1.1                                          -> 400
+  :47282  XYZ                                                   -> 400
+  :47286  GET / HTTP/2.0                                          -> 505
+  :48812  GET /admin HTTP/1.1                                     -> 404
+  :48816  GET /.env HTTP/1.1                                      -> 404
+  :48822  GET /wp-login.php HTTP/1.1                              -> 404
+  :48828  GET /phpmyadmin HTTP/1.1                                -> 404
+  :48834  GET /config.json HTTP/1.1                               -> 404
+  :48846  GET /.git/HEAD HTTP/1.1                                 -> 404
+  :48860  GET /backup.zip HTTP/1.1                                -> 404

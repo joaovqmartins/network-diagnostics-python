@@ -1,0 +1,239 @@
+{
+  "agente": "dr4-diag/1.0",
+  "gerado_em": "2026-12-14T12:50:06.860884+00:00",
+  "parametros": {
+    "acao": "diagnostico",
+    "modulos": [
+      "hostname",
+      "enderecos",
+      "rota",
+      "portas",
+      "processos",
+      "testes_tcp",
+      "dns",
+      "varredura",
+      "captura"
+    ],
+    "dominio": "pypi.org",
+    "portas": "1-1024",
+    "captura_s": 3.0
+  },
+  "dados": {
+    "hostname": {
+      "hostname": "vm",
+      "fqdn": "localhost"
+    },
+    "enderecos": {
+      "ipv4": [
+        {
+          "iface": "lo",
+          "endereco": "127.0.0.1/8",
+          "escopo": "host"
+        },
+        {
+          "iface": "eth0",
+          "endereco": "192.0.2.2/24",
+          "escopo": "global"
+        }
+      ],
+      "ipv6": [],
+      "obs_ipv6": "pilha IPv6 ausente no kernel"
+    },
+    "rota": {
+      "default_ipv4": [
+        {
+          "gateway": "192.0.2.1",
+          "dev": "eth0"
+        }
+      ]
+    },
+    "portas": [
+      {
+        "bind": "0.0.0.0",
+        "porta": 22,
+        "exposta": true
+      },
+      {
+        "bind": "0.0.0.0",
+        "porta": 2024,
+        "exposta": true
+      },
+      {
+        "bind": "127.0.0.1",
+        "porta": 8088,
+        "exposta": false
+      },
+      {
+        "bind": "127.0.0.1",
+        "porta": 9500,
+        "exposta": false
+      },
+      {
+        "bind": "127.0.0.1",
+        "porta": 28471,
+        "exposta": false
+      },
+      {
+        "bind": "127.0.0.1",
+        "porta": 36531,
+        "exposta": false
+      },
+      {
+        "bind": "127.0.0.1",
+        "porta": 38205,
+        "exposta": false
+      }
+    ],
+    "processos": [
+      {
+        "porta": 22,
+        "bind": "0.0.0.0",
+        "pid": 1833,
+        "processo": "sshd"
+      },
+      {
+        "porta": 2024,
+        "bind": "0.0.0.0",
+        "pid": null,
+        "processo": "(fora do namespace)"
+      },
+      {
+        "porta": 8088,
+        "bind": "127.0.0.1",
+        "pid": 2584,
+        "processo": "python3"
+      },
+      {
+        "porta": 9500,
+        "bind": "127.0.0.1",
+        "pid": 2585,
+        "processo": "python3"
+      },
+      {
+        "porta": 28471,
+        "bind": "127.0.0.1",
+        "pid": 508,
+        "processo": "claude"
+      },
+      {
+        "porta": 36531,
+        "bind": "127.0.0.1",
+        "pid": 467,
+        "processo": "environment-man"
+      },
+      {
+        "porta": 38205,
+        "bind": "127.0.0.1",
+        "pid": 508,
+        "processo": "claude"
+      }
+    ],
+    "testes_tcp": [
+      {
+        "porta": 22,
+        "resultado": "aceitou",
+        "ms": 3.8
+      },
+      {
+        "porta": 2024,
+        "resultado": "aceitou",
+        "ms": 0.76
+      },
+      {
+        "porta": 8088,
+        "resultado": "aceitou",
+        "ms": 0.76
+      },
+      {
+        "porta": 9500,
+        "resultado": "aceitou",
+        "ms": 0.13
+      },
+      {
+        "porta": 28471,
+        "resultado": "aceitou",
+        "ms": 0.03
+      },
+      {
+        "porta": 36531,
+        "resultado": "aceitou",
+        "ms": 0.2
+      },
+      {
+        "porta": 38205,
+        "resultado": "aceitou",
+        "ms": 0.04
+      }
+    ],
+    "dns": {
+      "dominio": "pypi.org",
+      "servidores": [
+        "203.0.113.53",
+        "10.255.255.53"
+      ],
+      "A": {
+        "ips": [
+          "151.101.0.223",
+          "151.101.128.223",
+          "151.101.192.223",
+          "151.101.64.223"
+        ],
+        "ttl": 30
+      },
+      "AAAA": {
+        "ips": [],
+        "obs": "NoAnswer"
+      }
+    },
+    "varredura": {
+      "alvo": "127.0.0.1",
+      "faixa": "1-1024",
+      "metodo": "connect_ex",
+      "abertas": [
+        22
+      ],
+      "testadas": 1024,
+      "duracao_s": 0.84
+    },
+    "captura": {
+      "iface": "lo",
+      "filtro": "tcp (exclui portas do ambiente)",
+      "duracao_s": 3.0,
+      "pacotes": 2020,
+      "flags": {
+        "A": 9,
+        "S": 1003,
+        "SA": 5,
+        "FA": 7,
+        "RA": 995,
+        "PA": 1
+      },
+      "syn_portas_distintas": 1002,
+      "top_destinos_syn": [
+        [
+          22,
+          2
+        ],
+        [
+          2024,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          8088,
+          1
+        ]
+      ]
+    }
+  },
+  "erros": {},
+  "status": "ok",
+  "duracao_s": 3.15
+}

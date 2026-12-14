@@ -1,0 +1,90 @@
+{
+  "127.0.0.1": [
+    {
+      "porta": 22,
+      "estado": "open",
+      "servico": "ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.20",
+      "motivo": "syn-ack",
+      "bind_interno": [
+        "0.0.0.0"
+      ],
+      "processo": [
+        "sshd/1833"
+      ]
+    },
+    {
+      "porta": 2024,
+      "estado": "open",
+      "servico": "tcpwrapped",
+      "motivo": "syn-ack",
+      "bind_interno": [
+        "0.0.0.0"
+      ],
+      "processo": [
+        "?(fora do namespace)/None"
+      ]
+    },
+    {
+      "porta": 8000,
+      "estado": "open",
+      "servico": "http SimpleHTTPServer 0.6",
+      "motivo": "syn-ack",
+      "bind_interno": [
+        "0.0.0.0"
+      ],
+      "processo": [
+        "python3/2500"
+      ]
+    },
+    {
+      "porta": 8088,
+      "estado": "open",
+      "servico": "radan-http",
+      "motivo": "syn-ack",
+      "bind_interno": [
+        "127.0.0.1"
+      ],
+      "processo": [
+        "python3/2501"
+      ]
+    }
+  ],
+  "192.0.2.2": [
+    {
+      "porta": 22,
+      "estado": "open",
+      "servico": "ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.20",
+      "motivo": "syn-ack",
+      "bind_interno": [
+        "0.0.0.0"
+      ],
+      "processo": [
+        "sshd/1833"
+      ]
+    },
+    {
+      "porta": 2024,
+      "estado": "open",
+      "servico": "tcpwrapped",
+      "motivo": "syn-ack",
+      "bind_interno": [
+        "0.0.0.0"
+      ],
+      "processo": [
+        "?(fora do namespace)/None"
+      ]
+    },
+    {
+      "porta": 8000,
+      "estado": "open",
+      "servico": "http SimpleHTTPServer 0.6",
+      "motivo": "syn-ack",
+      "bind_interno": [
+        "0.0.0.0"
+      ],
+      "processo": [
+        "python3/2500"
+      ]
+    }
+  ]
+}

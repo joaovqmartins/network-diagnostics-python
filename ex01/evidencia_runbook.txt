@@ -1,0 +1,125 @@
+Execucao: 2026-12-14T09:37:44-03:00  Host: vm  Kernel: 6.18.44-fc-v1607
+
+==================================================================
+ETAPA 1 - Interfaces fisicas/logicas em estado UP
+Comando: ip -br link
+------------------------------------------------------------------
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+ifb0             DOWN           3a:40:36:fc:d1:d0 <BROADCAST,NOARP> 
+ifb1             DOWN           e6:96:f1:2f:5b:dc <BROADCAST,NOARP> 
+eth0             UP             02:fc:00:00:00:01 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+>> RESULTADO: PASSOU (existe interface nao-loopback UP)
+
+==================================================================
+ETAPA 2 - Endereco IPv4 global atribuido
+Comando: ip -4 -br addr show scope global
+------------------------------------------------------------------
+eth0             UP             192.0.2.2/24 
+>> RESULTADO: PASSOU (existe inet com scope global)
+
+==================================================================
+ETAPA 3 - Pilha IPv6 e enderecamento IPv6
+Comando: test -d /proc/sys/net/ipv6 ; ip -6 addr
+------------------------------------------------------------------
+ls: cannot access '/proc/sys/net/ipv6': No such file or directory
+(linhas acima vazias = nenhum endereco IPv6)
+>> RESULTADO: FALHOU (existe inet6 com scope global)
+
+==================================================================
+ETAPA 4 - Rota default IPv4 presente
+Comando: ip route show default
+------------------------------------------------------------------
+default via 192.0.2.1 dev eth0 
+>> RESULTADO: PASSOU (linha 'default via <gw>' presente)
+
+==================================================================
+ETAPA 5 - Rota default IPv6 presente
+Comando: ip -6 route show default
+------------------------------------------------------------------
+>> RESULTADO: FALHOU (linha 'default' IPv6 presente)
+
+==================================================================
+ETAPA 6 - Decisao de encaminhamento para destino externo
+Comando: ip route get 1.1.1.1
+------------------------------------------------------------------
+1.1.1.1 via 192.0.2.1 dev eth0 src 192.0.2.2 uid 0 
+    cache 
+>> RESULTADO: PASSOU (kernel encaminha via gateway)
+
+==================================================================
+ETAPA 7 - Gateway alcancavel na camada 2 (ARP/neighbor)
+Comando: ip neigh show
+------------------------------------------------------------------
+192.0.2.1 dev eth0 lladdr 02:fc:00:00:00:05 REACHABLE 
+>> RESULTADO: PASSOU (gateway 192.0.2.1 com entrada ARP valida)
+
+==================================================================
+ETAPA 8 - Servidores DNS configurados
+Comando: cat /etc/resolv.conf
+------------------------------------------------------------------
+nameserver 203.0.113.53
+nameserver 10.255.255.53
+options timeout:2 attempts:3
+>> RESULTADO: PASSOU (ao menos um nameserver)
+
+==================================================================
+ETAPA 9 - Resolucao DNS (A) do alvo pypi.org
+Comando: dig +short A pypi.org
+------------------------------------------------------------------
+151.101.128.223
+151.101.64.223
+151.101.0.223
+151.101.192.223
+>> RESULTADO: PASSOU (ao menos 1 registro A)
+
+==================================================================
+ETAPA 10 - Resolucao DNS (AAAA) do alvo pypi.org
+Comando: dig +short AAAA pypi.org
+------------------------------------------------------------------
+>> RESULTADO: FALHOU (ao menos 1 registro AAAA)
+
+==================================================================
+ETAPA 11 - Resolucao via NSS (como as aplicacoes resolvem)
+Comando: getent ahostsv4 pypi.org
+------------------------------------------------------------------
+151.101.128.223 STREAM pypi.org
+151.101.128.223 DGRAM  
+151.101.128.223 RAW    
+151.101.64.223  STREAM 
+>> RESULTADO: PASSOU (getent retorna enderecos)
+
+==================================================================
+ETAPA 12 - Hostname definido e resolvivel localmente
+Comando: hostname ; getent hosts $(hostname)
+------------------------------------------------------------------
+hostname=vm
+127.0.0.1       vm
+>> RESULTADO: PASSOU (hostname resolve via /etc/hosts ou DNS)
+
+==================================================================
+ETAPA 13 - Portas TCP em escuta e processos
+Comando: ss -tlnp
+------------------------------------------------------------------
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                   
+LISTEN 0      512        127.0.0.1:28471      0.0.0.0:*    users:(("claude",pid=508,fd=20))         
+LISTEN 0      4096       127.0.0.1:36531      0.0.0.0:*    users:(("environment-man",pid=467,fd=14))
+LISTEN 0      512        127.0.0.1:38205      0.0.0.0:*    users:(("claude",pid=508,fd=12))         
+LISTEN 0      128          0.0.0.0:2024       0.0.0.0:*                                             
+>> RESULTADO: PASSOU (ha sockets em LISTEN)
+
+==================================================================
+ETAPA 14 - Exposicao: portas TCP em escuta em todas as interfaces
+Comando: ss -Htln | awk '$4 ~ /^(0.0.0.0|\[::\]|\*):/'
+------------------------------------------------------------------
+LISTEN 0      128      0.0.0.0:2024  0.0.0.0:*
+(criterio: informativo - PASSOU se a lista foi auditada; qualquer item exige justificativa)
+>> RESULTADO: PASSOU (auditada)
+
+==================================================================
+ETAPA 15 - Conectividade TCP fim-a-fim ate pypi.org:443
+Comando: timeout 5 bash -c '</dev/tcp/pypi.org/443'
+------------------------------------------------------------------
+conexao TCP 443 aberta
+>> RESULTADO: PASSOU (handshake TCP concluido)
+
+RESUMO: PASSOU=12 FALHOU=3

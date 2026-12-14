@@ -1,0 +1,49 @@
+### Correlacao interna - porta 22
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1833,fd=3))
+COMMAND  PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+sshd    1833 root    3u  IPv4   6782      0t0  TCP *:22 (LISTEN)
+
+### Correlacao interna - porta 8000
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      5            0.0.0.0:8000      0.0.0.0:*    users:(("python3",pid=2500,fd=3))
+COMMAND  PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+python3 2500 root    3u  IPv4   8057      0t0  TCP *:8000 (LISTEN)
+cwd do processo 2500: /home/claude/at/ex11/projeto_dev
+  PID USER         ELAPSED COMMAND
+ 2500 root           00:40 python3 -m http.server 8000 --bind 0.0.0.0
+
+### Correlacao interna - porta 8088
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      64         127.0.0.1:8088      0.0.0.0:*    users:(("python3",pid=2501,fd=4))
+
+### Correlacao interna - porta 2024
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      128          0.0.0.0:2024      0.0.0.0:*    ino:1165 sk:4 cgroup:/ <->
+lsof: (nenhum processo visivel neste namespace)
+
+### Prova da exposicao excessiva: acesso pela interface de rede ao servidor de dev
++ curl http://192.0.2.2:8000/.env
+DB_PASSWORD=exemplo-nao-real
+
+### MITIGACAO: reiniciar o servidor de desenvolvimento ligado apenas ao loopback
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      5          127.0.0.1:8000      0.0.0.0:*    users:(("python3",pid=2556,fd=3))
++ curl http://192.0.2.2:8000/.env  -> 000 (exit=7)
++ curl http://127.0.0.1:8000/       -> 200  (uso local preservado)
+
+### Re-varredura de verificacao (python-nmap) na interface de rede
+       22/tcp open    (syn-ack)
+     2024/tcp open    (syn-ack)
+     8000/tcp closed  (reset)
+     8088/tcp closed  (reset)
+
+### Defesa em profundidade (alternativa/complemento): regra nftables
+table inet dr4 {
+	chain entrada {
+		type filter hook input priority filter; policy accept;
+		iifname != "lo" tcp dport 8000 drop
+	}
+}
+(regra demonstrada e removida; a correcao aplicada foi o bind em 127.0.0.1)
+Terminated

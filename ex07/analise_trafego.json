@@ -1,0 +1,68 @@
+[
+  {
+    "cliente_porta": 42576,
+    "frames_cliente": [
+      {
+        "offset": 0,
+        "declarado": 12,
+        "recebido": 12,
+        "erro": null,
+        "amostra": "ola servidor"
+      },
+      {
+        "offset": 23,
+        "declarado": 33,
+        "recebido": 33,
+        "erro": null,
+        "amostra": "segunda mensagem na mesma conexao"
+      },
+      {
+        "offset": 67,
+        "declarado": 300,
+        "recebido": 300,
+        "erro": null,
+        "amostra": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      }
+    ]
+  },
+  {
+    "cliente_porta": 42592,
+    "frames_cliente": [
+      {
+        "offset": 0,
+        "declarado": 100,
+        "recebido": 40,
+        "erro": "TRUNCADO (declarado > recebido)"
+      }
+    ]
+  },
+  {
+    "cliente_porta": 47384,
+    "frames_cliente": [
+      {
+        "offset": 0,
+        "declarado": 10,
+        "recebido": 10,
+        "erro": "CRC_INVALIDO (declarado < real: 20 bytes excedentes)",
+        "tamanho_real_inferido": 30
+      },
+      {
+        "offset": 21,
+        "erro": "FLUXO_DESSINCRONIZADO",
+        "bytes_restantes": 20,
+        "inicio_hex": "4242424242424242424242"
+      }
+    ]
+  },
+  {
+    "cliente_porta": 47386,
+    "frames_cliente": [
+      {
+        "offset": 0,
+        "declarado": 10485760,
+        "recebido": 5,
+        "erro": "TAMANHO_EXCEDE_MAXIMO"
+      }
+    ]
+  }
+]

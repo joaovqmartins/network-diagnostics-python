@@ -1,0 +1,5 @@
+{
+  "status": "erro",
+  "codigo": "REQUISICAO_INVALIDA",
+  "detalhe": "modulos invalidos: ['hostname', 'shell']; permitidos: ['hostname', 'enderecos', 'rota', 'portas', 'processos', 'testes_tcp', 'dns', 'varredura', 'captura']"
+}

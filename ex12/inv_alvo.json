@@ -1,0 +1,5 @@
+{
+  "status": "erro",
+  "codigo": "REQUISICAO_INVALIDA",
+  "detalhe": "alvo '8.8.8.8' fora do escopo: varredura apenas em 127.0.0.1"
+}

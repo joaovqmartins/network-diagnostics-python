@@ -1,0 +1,33 @@
+### 1) REQUISICAO VALIDA (todos os modulos)
+[CLIENTE] status=ok codigo=- -> gravado em relatorio_valido.json
+
+### 2) ENTRADAS INVALIDAS TRATADAS PELO AGENTE
+-- token errado
+[CLIENTE] status=erro codigo=REQUISICAO_INVALIDA -> gravado em inv_token.json
+[CLIENTE] detalhe: token ausente ou invalido
+-- dominio com injecao
+[CLIENTE] status=erro codigo=REQUISICAO_INVALIDA -> gravado em inv_dominio.json
+[CLIENTE] detalhe: dominio invalido: 'pypi.org;rm -rf /'
+-- faixa de portas excessiva
+[CLIENTE] status=erro codigo=REQUISICAO_INVALIDA -> gravado em inv_portas.json
+[CLIENTE] detalhe: faixa 1-65535 fora do limite (1..65535, no maximo 1024 portas)
+-- alvo fora do escopo
+[CLIENTE] status=erro codigo=REQUISICAO_INVALIDA -> gravado em inv_alvo.json
+[CLIENTE] detalhe: alvo '8.8.8.8' fora do escopo: varredura apenas em 127.0.0.1
+-- captura acima do limite
+[CLIENTE] status=erro codigo=REQUISICAO_INVALIDA -> gravado em inv_captura.json
+[CLIENTE] detalhe: captura_s deve estar entre 1 e 5 (recebido 60.0)
+-- modulo inexistente
+[CLIENTE] status=erro codigo=REQUISICAO_INVALIDA -> gravado em inv_modulo.json
+[CLIENTE] detalhe: modulos invalidos: ['hostname', 'shell']; permitidos: ['hostname', 'enderecos', 'rota', 'portas', 'processos', 'testes_tcp', 'dns', 'varredura', 'captura']
+-- JSON malformado
+[CLIENTE] status=erro codigo=REQUISICAO_INVALIDA -> gravado em inv_json.json
+[CLIENTE] detalhe: JSON malformado: Expecting property name enclosed in double quotes
+-- requisicao gigante (8 KiB)
+[CLIENTE] status=erro codigo=REQUISICAO_INVALIDA -> gravado em inv_tamanho.json
+[CLIENTE] detalhe: requisicao excede 4096 bytes
+-- cliente lento (conecta e nao envia nada -> timeout do agente)
+[CLIENTE LENTO] apos 5.0s recebeu: {"status": "erro", "codigo": "TIMEOUT", "detalhe": "nenhuma requisicao completa em 5.0s"}
+
+### 3) FALHA DO LADO CLIENTE: agente fora do ar
+[CLIENTE] FALHA: agente indisponivel em 127.0.0.1:9599 (conexao recusada)

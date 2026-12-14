@@ -1,0 +1,5 @@
+{
+  "status": "erro",
+  "codigo": "REQUISICAO_INVALIDA",
+  "detalhe": "captura_s deve estar entre 1 e 5 (recebido 60.0)"
+}

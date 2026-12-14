@@ -1,0 +1,22 @@
+
+### nmap -sS -sV --version-light -T4 --open -Pn -p 1-10000 127.0.0.1
+    comando: nmap -oX - -p 1-10000 -sS -sV --version-light -T4 --open -Pn 127.0.0.1  | tempo: 20.50s
+       22/tcp  open   ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.20  bind=0.0.0.0          proc=sshd/1833
+     2024/tcp  open   tcpwrapped                             bind=0.0.0.0          proc=?(fora do namespace)/None
+     8000/tcp  open   http SimpleHTTPServer 0.6              bind=0.0.0.0          proc=python3/2500
+     8088/tcp  open   radan-http                             bind=127.0.0.1        proc=python3/2501
+
+### nmap -sS -sV --version-light -T4 --open -Pn -p 1-10000 192.0.2.2
+    comando: nmap -oX - -p 1-10000 -sS -sV --version-light -T4 --open -Pn 192.0.2.2  | tempo: 6.36s
+       22/tcp  open   ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.20  bind=0.0.0.0          proc=sshd/1833
+     2024/tcp  open   tcpwrapped                             bind=0.0.0.0          proc=?(fora do namespace)/None
+     8000/tcp  open   http SimpleHTTPServer 0.6              bind=0.0.0.0          proc=python3/2500
+
+### Classificacao de exposicao (porta vista no IP da interface = acessivel pela rede)
+       22  EXPOSTA NA REDE (192.0.2.2)  servico='ssh OpenSSH 9.6p1 Ubuntu 3ubuntu13.20' processo=['sshd/1833']
+     2024  EXPOSTA NA REDE (192.0.2.2)  servico='tcpwrapped' processo=['?(fora do namespace)/None']
+     8000  EXPOSTA NA REDE (192.0.2.2)  servico='http SimpleHTTPServer 0.6' processo=['python3/2500']
+     8088  somente loopback (nao exposta)
+
+inventario salvo em inventario.json
+RECUSADO: 8.8.8.8 fora do escopo autorizado ['127.0.0.1', '192.0.2.2']

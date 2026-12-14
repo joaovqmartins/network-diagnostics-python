@@ -1,0 +1,35 @@
+### [1] Estado ORIGINAL (ip route)
+default via 192.0.2.1 dev eth0 
+192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.2 
+
+Rota default : default via 192.0.2.1 dev eth0 
+Interface    : eth0
+Rotas especificas (nao-default):
+192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.2 
+
+### [2] Decisao do kernel ANTES para 198.51.100.10
+198.51.100.10 via 192.0.2.1 dev eth0 src 192.0.2.2 uid 0 
+    cache 
+
+### [3] Adicionando rota de escopo restrito
++ ip route add 198.51.100.10/32 dev eth0 scope link metric 50
+
+### [4] Tabela APOS a alteracao
+default via 192.0.2.1 dev eth0 
+192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.2 
+198.51.100.10 dev eth0 scope link metric 50 
+
+### [5] Decisao do kernel APOS (longest prefix match)
+198.51.100.10 dev eth0 src 192.0.2.2 uid 0 
+    cache 
+Diff antes/depois:
+2a3
+> 198.51.100.10 dev eth0 scope link metric 50 
+
+### [6] Rollback
++ ip route del 198.51.100.10/32
+
+### [7] Tabela apos rollback
+default via 192.0.2.1 dev eth0 
+192.0.2.0/24 dev eth0 proto kernel scope link src 192.0.2.2 
+>> ROLLBACK OK: tabela identica ao estado original (diff vazio)

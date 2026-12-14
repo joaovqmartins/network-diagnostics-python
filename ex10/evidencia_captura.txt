@@ -1,0 +1,32 @@
+[CAPTURA] inicio=2026-12-14T09:45:25 iface=['lo', 'eth0']
+[CAPTURA] filtro BPF='(tcp or udp) and not port 22 and not port 38205 and not port 28471 and not port 36531' tempo=12s max=5000 pacotes
+[CAPTURA] fim: 317 pacotes -> ex10.pcap
+
+=== RESUMO OBJETIVO ===
+  pacotes_brutos : 317
+  pacotes_unicos : 194
+  bytes          : 74332
+  duracao_s      : 3.75
+  protocolos     : {'UDP': 18, 'TCP': 176}
+  flags_tcp      : {'PA': 54, 'S': 37, 'A': 36, 'RA': 32, 'FA': 8, 'SA': 7}
+
+=== (a) PARES RELEVANTES (top 8 por pacotes) ===
+     70 pkts    62607 B  192.0.2.2 -> 151.101.192.223:443/tcp
+     40 pkts     5148 B  127.0.0.1 -> 127.0.0.1:8090/tcp
+     18 pkts     2223 B  192.0.2.2 -> 203.0.113.53:53/udp
+      6 pkts      514 B  192.0.2.2 -> 160.79.104.10:443/tcp
+      2 pkts      128 B  127.0.0.1 -> 127.0.0.1:9200/tcp
+      2 pkts      128 B  127.0.0.1 -> 127.0.0.1:9201/tcp
+      2 pkts      128 B  127.0.0.1 -> 127.0.0.1:9202/tcp
+      2 pkts      128 B  127.0.0.1 -> 127.0.0.1:9203/tcp
+
+=== (b) PADROES REPETITIVOS ===
+  consultas_dns_repetidas:
+       6x pypi.org (A)
+       3x files.pythonhosted.org (A)
+  conexoes_tcp_repetidas:
+       4x 127.0.0.1:8090
+       3x 151.101.192.223:443
+
+=== (c) ANOMALIA: >= 10 portas distintas em <= 5.0s com >= 50% RST ===
+  ALERTA VARREDURA: {'origem': '127.0.0.1', 'alvo': '127.0.0.1', 'portas_distintas': 31, 'intervalo_s': 3.271, 'taxa_rst': 0.97, 'faixa': '8090-9229'}

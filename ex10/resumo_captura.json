@@ -1,0 +1,108 @@
+{
+  "parametros": {
+    "iface": [
+      "lo",
+      "eth0"
+    ],
+    "filtro": "(tcp or udp) and not port 22 and not port 38205 and not port 28471 and not port 36531",
+    "tempo": 12,
+    "max": 5000,
+    "pcap": "ex10.pcap"
+  },
+  "resumo": {
+    "pacotes_brutos": 317,
+    "pacotes_unicos": 194,
+    "bytes": 74332,
+    "duracao_s": 3.75,
+    "protocolos": {
+      "UDP": 18,
+      "TCP": 176
+    },
+    "flags_tcp": {
+      "PA": 54,
+      "S": 37,
+      "A": 36,
+      "RA": 32,
+      "FA": 8,
+      "SA": 7
+    }
+  },
+  "pares": [
+    [
+      "192.0.2.2 -> 151.101.192.223:443/tcp",
+      [
+        70,
+        62607
+      ]
+    ],
+    [
+      "127.0.0.1 -> 127.0.0.1:8090/tcp",
+      [
+        40,
+        5148
+      ]
+    ],
+    [
+      "192.0.2.2 -> 203.0.113.53:53/udp",
+      [
+        18,
+        2223
+      ]
+    ],
+    [
+      "192.0.2.2 -> 160.79.104.10:443/tcp",
+      [
+        6,
+        514
+      ]
+    ],
+    [
+      "127.0.0.1 -> 127.0.0.1:9200/tcp",
+      [
+        2,
+        128
+      ]
+    ],
+    [
+      "127.0.0.1 -> 127.0.0.1:9201/tcp",
+      [
+        2,
+        128
+      ]
+    ],
+    [
+      "127.0.0.1 -> 127.0.0.1:9202/tcp",
+      [
+        2,
+        128
+      ]
+    ],
+    [
+      "127.0.0.1 -> 127.0.0.1:9203/tcp",
+      [
+        2,
+        128
+      ]
+    ]
+  ],
+  "repetitivos": {
+    "consultas_dns_repetidas": {
+      "pypi.org (A)": 6,
+      "files.pythonhosted.org (A)": 3
+    },
+    "conexoes_tcp_repetidas": {
+      "151.101.192.223:443": 3,
+      "127.0.0.1:8090": 4
+    }
+  },
+  "alertas": [
+    {
+      "origem": "127.0.0.1",
+      "alvo": "127.0.0.1",
+      "portas_distintas": 31,
+      "intervalo_s": 3.271,
+      "taxa_rst": 0.97,
+      "faixa": "8090-9229"
+    }
+  ]
+}

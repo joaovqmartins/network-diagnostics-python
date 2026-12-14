@@ -1,0 +1,23 @@
+09:43:26.257 [CLIENTE ] destino=('127.0.0.1', 9100) timeout=1.0s max_tentativas=4
+09:43:26.258 [CLIENTE ] ENVIO ORIGINAL id=1 tentativa=1/4
+09:43:26.258 [CLIENTE ] ACK RECEBIDO id=1 (tentativa 1, rtt=0.4 ms)
+09:43:26.508 [CLIENTE ] ENVIO ORIGINAL id=2 tentativa=1/4
+09:43:27.509 [CLIENTE ] TIMEOUT id=2 tentativa=1 (1.0s sem ACK)
+09:43:27.509 [CLIENTE ] RETRANSMISSAO  id=2 tentativa=2/4
+09:43:27.510 [CLIENTE ] ACK RECEBIDO id=2 (tentativa 2, rtt=0.4 ms)
+09:43:27.760 [CLIENTE ] ENVIO ORIGINAL id=3 tentativa=1/4
+09:43:27.760 [CLIENTE ] ACK RECEBIDO id=3 (tentativa 1, rtt=0.3 ms)
+09:43:28.011 [CLIENTE ] ENVIO ORIGINAL id=4 tentativa=1/4
+09:43:29.012 [CLIENTE ] TIMEOUT id=4 tentativa=1 (1.0s sem ACK)
+09:43:29.012 [CLIENTE ] RETRANSMISSAO  id=4 tentativa=2/4
+09:43:29.012 [CLIENTE ] ACK RECEBIDO id=4 (tentativa 2, rtt=0.3 ms)
+09:43:29.263 [CLIENTE ] ENVIO ORIGINAL id=5 tentativa=1/4
+09:43:29.263 [CLIENTE ] ACK RECEBIDO id=5 (tentativa 1, rtt=0.3 ms)
+09:43:29.513 [CLIENTE ] ENVIO ORIGINAL id=6 tentativa=1/4
+09:43:29.513 [CLIENTE ] ignorado (ACK fora de ordem/atrasado): {'tipo': 'ACK', 'id': 4}
+09:43:29.514 [CLIENTE ] ACK RECEBIDO id=6 (tentativa 1, rtt=0.4 ms)
+09:43:29.764 [CLIENTE ] ENVIO ORIGINAL id=7 tentativa=1/4
+09:43:29.764 [CLIENTE ] ACK RECEBIDO id=7 (tentativa 1, rtt=0.4 ms)
+09:43:30.015 [CLIENTE ] ENVIO ORIGINAL id=0 tentativa=1/4
+09:43:30.015 [CLIENTE ] ACK RECEBIDO id=0 (tentativa 1, rtt=0.4 ms)
+09:43:30.015 [CLIENTE ] RESUMO {'entregues': 7, 'retransmissoes': 2, 'falhas': 0}

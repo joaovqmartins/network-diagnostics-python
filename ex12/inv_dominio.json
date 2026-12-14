@@ -1,0 +1,5 @@
+{
+  "status": "erro",
+  "codigo": "REQUISICAO_INVALIDA",
+  "detalhe": "dominio invalido: 'pypi.org;rm -rf /'"
+}

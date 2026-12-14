@@ -1,0 +1,56 @@
+### Servico autorizado em escuta (antes da sessao)
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      5          127.0.0.1:8080      0.0.0.0:*    users:(("python3",pid=1746,fd=3))
+
+### Sessao telnet (stdout do telnet; dados enviados apos 3s)
+### [t=1.5s] Conexao estabelecida, ainda sem dados - ss -tnpo
+State Recv-Q Send-Q Local Address:Port  Peer Address:Port Process                          
+ESTAB 0      0          127.0.0.1:59642    127.0.0.1:8080  users:(("telnet",pid=1750,fd=3))
+ESTAB 0      0          127.0.0.1:8080     127.0.0.1:59642 users:(("python3",pid=1746,fd=4))
+
+### [t=1.5s] netstat -tnp
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       PID/Program name    
+tcp        0      0 127.0.0.1:59642         127.0.0.1:8080          ESTABLISHED 1750/telnet         
+tcp        0      0 127.0.0.1:8080          127.0.0.1:59642         ESTABLISHED 1746/python3        
+
+### [t=1.5s] lsof -nP -iTCP:8080
+COMMAND  PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+python3 1746 root    3u  IPv4   4079      0t0  TCP 127.0.0.1:8080 (LISTEN)
+python3 1746 root    4u  IPv4   4898      0t0  TCP 127.0.0.1:8080->127.0.0.1:59642 (ESTABLISHED)
+telnet  1750 root    3u  IPv4   5151      0t0  TCP 127.0.0.1:59642->127.0.0.1:8080 (ESTABLISHED)
+
+### Transcricao do telnet
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+HTTP/1.0 400 Bad request version ('\x00')
+Server: SimpleHTTP/0.6 Python/3.13.18
+Date: Mon, 14 Dec 2026 12:39:22 GMT
+Connection: close
+Content-Type: text/html;charset=utf-8
+Content-Length: 360
+
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Error response</title>
+    </head>
+    <body>
+        <h1>Error response</h1>
+        <p>Error code: 400</p>
+        <p>Message: Bad request version ('\x00').</p>
+        <p>Error code explanation: 400 - Bad request syntax or unsupported method.</p>
+    </body>
+</html>
+Connection closed by foreign host.
+
+### [apos fim] estado residual - ss -tan
+State     Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+LISTEN    0      5          127.0.0.1:8080      0.0.0.0:*           
+TIME-WAIT 0      0          127.0.0.1:8080    127.0.0.1:59642       
+
+### Log do servidor (lado servidor da mesma sessao)
+Serving HTTP on 127.0.0.1 port 8080 (http://127.0.0.1:8080/) ...
+127.0.0.1 - - [14/Dec/2026 09:39:22] code 400, message Bad request version ('\\x00')
+127.0.0.1 - - [14/Dec/2026 09:39:22] "GET /index.html HTTP/1.1\x0d\x00" 400 -

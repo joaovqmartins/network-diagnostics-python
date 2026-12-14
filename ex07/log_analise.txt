@@ -1,0 +1,24 @@
+[ANALISE] 82 pacotes, 4 conexoes TCP na porta 9009
+
+=== Conexao 127.0.0.1:42576 -> :9009 | 14 segmentos | SYN=1 FIN=2 RST=0 | bytes C->S=378 S->C=350
+  C->S frame 1: declarado=12 recebido=12 -> OK
+  C->S frame 2: declarado=33 recebido=33 -> OK
+  C->S frame 3: declarado=300 recebido=300 -> OK
+  S->C resposta 1: {"status": "ok", "seq": 1, "declarado": 12, "recebido": 12, "eco": "ola servidor"}
+  S->C resposta 2: {"status": "ok", "seq": 2, "declarado": 33, "recebido": 33, "eco": "segunda mensagem na mesma conexao"}
+  S->C resposta 3: {"status": "ok", "seq": 3, "declarado": 300, "recebido": 300, "eco": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+=== Conexao 127.0.0.1:42592 -> :9009 | 10 segmentos | SYN=1 FIN=2 RST=0 | bytes C->S=51 S->C=108
+  C->S frame 1: declarado=100 recebido=40 -> INCONSISTENTE: TRUNCADO (declarado > recebido)
+  S->C resposta 1: {"status": "erro", "seq": 1, "codigo": "TAMANHO_INCONSISTENTE", "declarado": 100, "recebido": 40}
+
+=== Conexao 127.0.0.1:47384 -> :9009 | 8 segmentos | SYN=1 FIN=0 RST=1 | bytes C->S=41 S->C=156
+  C->S frame 1: declarado=10 recebido=10 -> INCONSISTENTE: CRC_INVALIDO (declarado < real: 20 bytes excedentes)
+  C->S frame 2: declarado=- recebido=20 -> INCONSISTENTE: FLUXO_DESSINCRONIZADO
+  S->C resposta 1: {"status": "erro", "seq": 1, "codigo": "CRC_INVALIDO", "declarado": 10, "recebido": 10, "crc_declarado": 1711539572, "cr
+
+=== Conexao 127.0.0.1:47386 -> :9009 | 9 segmentos | SYN=1 FIN=1 RST=1 | bytes C->S=16 S->C=114
+  C->S frame 1: declarado=10485760 recebido=5 -> INCONSISTENTE: TAMANHO_EXCEDE_MAXIMO
+  S->C resposta 1: {"status": "erro", "seq": 1, "codigo": "TAMANHO_EXCEDE_MAXIMO", "declarado": 10485760, "maximo": 65536}
+
+[RESUMO] frames do cliente: 7 | consistentes: 3 | inconsistentes: 4

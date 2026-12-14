@@ -1,0 +1,63 @@
+########## PARTE 1 - VALIDACAO DO SERVICO ##########
+### a) Estado do servico
+ * sshd is running
+pgrep: 1833 sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups;
+
+### b) Porta em escuta
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1833,fd=3))
+
+### c) Processo associado
+COMMAND  PID USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+sshd    1833 root    3u  IPv4   6073      0t0  TCP *:22 (LISTEN)
+  PID  PPID USER         ELAPSED COMMAND
+ 1833     1 root           00:27 sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups
+
+### Conexao remota controlada (chave ed25519, usuario sem privilegio 'aluno')
+[remoto] whoami=aluno host=vm date=2026-12-14T12:40:53+00:00
+[remoto] SSH_CONNECTION=127.0.0.1 55646 127.0.0.1 22
+Linux 6.18.44-fc-v1607
+[local, durante a sessao] ss -tnp sport/dport 22:
+State Recv-Q Send-Q Local Address:Port  Peer Address:Port Process                       
+ESTAB 0      0          127.0.0.1:55646    127.0.0.1:22    users:(("ssh",pid=2069,fd=3))
+ESTAB 0      0          127.0.0.1:22       127.0.0.1:55646 users:(("sshd",pid=2082,fd=3),("sshd",pid=2071,fd=3))
+
+########## PARTE 2 - ALTERACAO MINIMA E REVERSIVEL ##########
+### Linha base: autenticacao por senha ACEITA?
+[remoto] login por SENHA ok: aluno
+Metodos anunciados pelo servidor: Permission denied (publickey,password)
+
+### a) Backup do arquivo
+-rw-r--r-- 1 root root 3517 Oct  8 14:19 /etc/ssh/sshd_config
+-rw-r--r-- 1 root root 3517 Oct  8 14:19 /etc/ssh/sshd_config.bak.20261214094052
+64325541513d33ea
+64325541513d33ea
+
+### b) Alteracao: PasswordAuthentication no (drop-in de 1 linha no proprio arquivo)
+--- /etc/ssh/sshd_config.bak.20261214094052	2026-10-08 14:19:18.000000000 -0300
++++ /etc/ssh/sshd_config	2026-12-14 09:40:55.643131705 -0300
+@@ -63,7 +63,7 @@
+ #IgnoreRhosts yes
+ 
+ # To disable tunneled clear text passwords, change to no here!
+-#PasswordAuthentication yes
++PasswordAuthentication no
+ #PermitEmptyPasswords no
+ 
+ # Change to yes to enable challenge-response passwords (beware issues with
+Validacao de sintaxe antes de aplicar: sshd -t -> OK
+passwordauthentication no
+ * Reloading OpenBSD Secure Shell server's configuration sshd
+   ...done.
+
+### c) Efeito observado
+aluno@127.0.0.1: Permission denied (publickey).
+Metodos anunciados pelo servidor: Permission denied (publickey)
+[remoto] login por CHAVE continua ok: aluno
+
+### d) Rollback planejado: restaurar backup -> sshd -t -> reload -> revalidar
+sshd -t -> OK
+ * Reloading OpenBSD Secure Shell server's configuration sshd
+   ...done.
+diff backup x atual: '' (vazio = identico)
+[remoto] apos rollback login por SENHA voltou: aluno

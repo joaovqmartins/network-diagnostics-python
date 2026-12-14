@@ -1,0 +1,70 @@
+### Cliente: estado ANTES (sem IP, sem rota)
+lo               UNKNOWN        127.0.0.1/8 
+veth-cli@if6     UP             
+(rotas: nenhuma)
+
+### dhclient -v (DORA)
+Internet Systems Consortium DHCP Client 4.4.3-P1
+DHCPDISCOVER on veth-cli to 255.255.255.255 port 67 interval 3 (xid=0x8e56752a)
+DHCPDISCOVER on veth-cli to 255.255.255.255 port 67 interval 6 (xid=0x8e56752a)
+DHCPOFFER of 10.77.0.130 from 10.77.0.1
+DHCPREQUEST for 10.77.0.130 on veth-cli to 255.255.255.255 port 67 (xid=0x2a75568e)
+DHCPACK of 10.77.0.130 from 10.77.0.1 (xid=0x8e56752a)
+bound to 10.77.0.130 -- renewal in 277 seconds.
+
+### Arquivo de lease do CLIENTE (/tmp/cli.leases)
+lease {
+  interface "veth-cli";
+  fixed-address 10.77.0.130;
+  option subnet-mask 255.255.255.0;
+  option routers 10.77.0.1;
+  option dhcp-lease-time 600;
+  option dhcp-message-type 5;
+  option domain-name-servers 10.77.0.1,1.1.1.1;
+  option dhcp-server-identifier 10.77.0.1;
+  option interface-mtu 1400;
+  option dhcp-renewal-time 300;
+  option ntp-servers 10.77.0.1;
+  option broadcast-address 10.77.0.255;
+  option dhcp-rebinding-time 525;
+  option host-name "vm";
+  option domain-name "dr4.lab";
+  renew 1 2026/12/14 12:43:40;
+  rebind 1 2026/12/14 12:47:48;
+  expire 1 2026/12/14 12:49:03;
+}
+
+### Log do SERVIDOR (dnsmasq --log-dhcp)
+Dec 14 09:38:59 dnsmasq[1719]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+DHCP, IP range 10.77.0.100 -- 10.77.0.150, lease time 10m
+DHCP, sockets bound exclusively to interface veth-srv
+2388030762 available DHCP range: 10.77.0.100 -- 10.77.0.150
+2388030762 DHCPDISCOVER(veth-srv) 06:c0:dd:95:f6:07 
+2388030762 tags: veth-srv
+2388030762 DHCPOFFER(veth-srv) 10.77.0.130 06:c0:dd:95:f6:07 
+2388030762 requested options: 1:netmask, 28:broadcast, 2:time-offset, 3:router, 
+2388030762 requested options: 15:domain-name, 6:dns-server, 119:domain-search, 
+2388030762 requested options: 12:hostname, 44:netbios-ns, 47:netbios-scope, 
+2388030762 requested options: 26:mtu, 121:classless-static-route, 42:ntp-server
+2388030762 sent size:  1 option: 53 message-type  2
+2388030762 sent size:  4 option: 54 server-identifier  10.77.0.1
+2388030762 sent size:  4 option: 51 lease-time  10m
+2388030762 sent size:  4 option: 58 T1  5m
+2388030762 sent size:  4 option: 59 T2  8m45s
+2388030762 sent size:  4 option:  1 netmask  255.255.255.0
+2388030762 sent size:  4 option: 28 broadcast  10.77.0.255
+2388030762 sent size:  2 option: 26 mtu  1400
+2388030762 sent size:  4 option: 42 ntp-server  10.77.0.1
+2388030762 sent size:  7 option: 15 domain-name  dr4.lab
+2388030762 sent size:  8 option:  6 dns-server  10.77.0.1, 1.1.1.1
+2388030762 sent size:  4 option:  3 router  10.77.0.1
+2388030762 available DHCP range: 10.77.0.100 -- 10.77.0.150
+2388030762 DHCPDISCOVER(veth-srv) 06:c0:dd:95:f6:07 
+2388030762 tags: veth-srv
+2388030762 DHCPOFFER(veth-srv) 10.77.0.130 06:c0:dd:95:f6:07 
+2388030762 requested options: 1:netmask, 28:broadcast, 2:time-offset, 3:router, 
+2388030762 requested options: 15:domain-name, 6:dns-server, 119:domain-search, 
+2388030762 requested options: 12:hostname, 44:netbios-ns, 47:netbios-scope, 
+
+### Lease no SERVIDOR
+1797252543 06:c0:dd:95:f6:07 10.77.0.130 vm *

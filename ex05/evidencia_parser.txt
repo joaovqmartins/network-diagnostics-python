@@ -1,0 +1,34 @@
+
+=== trace_sem_redirect.txt: 1 requisicao(oes) ===
+ [1] GET pypi.org/project/dnspython/  (HTTP/1.1)
+     IP remoto : 151.101.64.223:80  (texto claro)
+     Status    : 301 Moved Permanently
+     content-length            : 0
+     server                    : Varnish
+     location                  : https://pypi.org/project/dnspython/
+     date                      : Mon, 14 Dec 2026 12:39:47 GMT
+     x-served-by               : cache-chi-kigq8000118-CHI
+     x-cache                   : HIT
+
+=== trace_com_redirect.txt: 2 requisicao(oes) ===
+ [1] GET pypi.org/project/dnspython/  (HTTP/1.1)
+     IP remoto : 151.101.64.223:80  (texto claro)
+     Status    : 301 Moved Permanently
+     content-length            : 0
+     server                    : Varnish
+     location                  : https://pypi.org/project/dnspython/
+     date                      : Mon, 14 Dec 2026 12:39:47 GMT
+     x-served-by               : cache-chi-klot8100025-CHI
+     x-cache                   : HIT
+ [2] GET pypi.org/project/dnspython/  (HTTP/2)
+     IP remoto : 151.101.64.223:443  TLS: TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS
+     Status    : 200 
+     server                    : gunicorn
+     content-type              : text/html; charset=UTF-8
+     date                      : Mon, 14 Dec 2026 12:39:47 GMT
+     x-served-by               : cache-iad-kiad7000040-IAD, cache-iad-kiad7000040-IA
+     x-cache                   : MISS, HIT, MISS
+     strict-transport-security : max-age=31536000; includeSubDomains;
+     content-length            : 169055
+
+JSON gravado em traces_extraidos.json

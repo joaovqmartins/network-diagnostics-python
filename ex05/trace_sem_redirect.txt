@@ -1,0 +1,58 @@
+== Info: Uses proxy env variable no_proxy == 'localhost,127.0.0.1,::1,127.0.0.0/8,0.0.0.0/8,::,169.254.0.0/16,api.anthropic.com,api-staging.anthropic.com,api-pr-preview.anthropic.com,mcp-proxy.anthropic.com,mcp-proxy-staging.anthropic.com,registry.npmjs.org,jsr.io,npm.jsr.io,pypi.org,files.pythonhosted.org,index.crates.io,proxy.golang.org,host.docker.internal,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,100.64.0.0/10,.svc.cluster.local,*.svc.cluster.local'
+== Info: Host pypi.org:80 was resolved.
+== Info: IPv6: (none)
+== Info: IPv4: 151.101.64.223, 151.101.0.223, 151.101.128.223, 151.101.192.223
+== Info:   Trying 151.101.64.223:80...
+== Info: Connected to pypi.org (151.101.64.223) port 80
+=> Send header, 89 bytes (0x59)
+0000: GET /project/dnspython/ HTTP/1.1
+0022: Host: pypi.org
+0032: User-Agent: curl/8.5.0
+004a: Accept: */*
+0057: 
+<= Recv header, 32 bytes (0x20)
+0000: HTTP/1.1 301 Moved Permanently
+<= Recv header, 19 bytes (0x13)
+0000: content-length: 0
+<= Recv header, 17 bytes (0x11)
+0000: server: Varnish
+<= Recv header, 16 bytes (0x10)
+0000: retry-after: 0
+<= Recv header, 47 bytes (0x2f)
+0000: location: https://pypi.org/project/dnspython/
+<= Recv header, 22 bytes (0x16)
+0000: accept-ranges: bytes
+<= Recv header, 37 bytes (0x25)
+0000: date: Mon, 14 Dec 2026 12:39:47 GMT
+<= Recv header, 40 bytes (0x28)
+0000: x-served-by: cache-chi-kigq8000118-CHI
+<= Recv header, 14 bytes (0xe)
+0000: x-cache: HIT
+<= Recv header, 17 bytes (0x11)
+0000: x-cache-hits: 0
+<= Recv header, 37 bytes (0x25)
+0000: x-timer: S1797251987.181815,VS0,VE0
+<= Recv header, 23 bytes (0x17)
+0000: x-frame-options: deny
+<= Recv header, 33 bytes (0x21)
+0000: x-xss-protection: 1; mode=block
+<= Recv header, 33 bytes (0x21)
+0000: x-content-type-options: nosniff
+<= Recv header, 41 bytes (0x29)
+0000: x-permitted-cross-domain-policies: none
+<= Recv header, 611 bytes (0x263)
+0000: permissions-policy: publickey-credentials-create=(self),publicke
+0040: y-credentials-get=(self),accelerometer=(),ambient-light-sensor=(
+0080: ),autoplay=(),battery=(),camera=(),display-capture=(),document-d
+00c0: omain=(),encrypted-media=(),execution-while-not-rendered=(),exec
+0100: ution-while-out-of-viewport=(),fullscreen=(),gamepad=(),geolocat
+0140: ion=(),gyroscope=(),hid=(),identity-credentials-get=(),idle-dete
+0180: ction=(),local-fonts=(),magnetometer=(),microphone=(),midi=(),ot
+01c0: p-credentials=(),payment=(),picture-in-picture=(),screen-wake-lo
+0200: ck=(),serial=(),speaker-selection=(),storage-access=(),usb=(),we
+0240: b-share=(),xr-spatial-tracking=()
+<= Recv header, 19 bytes (0x13)
+0000: connection: close
+<= Recv header, 2 bytes (0x2)
+0000: 
+== Info: Closing connection

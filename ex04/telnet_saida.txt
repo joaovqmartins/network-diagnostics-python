@@ -1,0 +1,12 @@
+Trying 127.0.0.1...
+Connected to 127.0.0.1.
+Escape character is '^]'.
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.13.18
+Date: Mon, 14 Dec 2026 12:39:34 GMT
+Content-type: text/html
+Content-Length: 35
+Last-Modified: Mon, 14 Dec 2026 12:39:18 GMT
+
+<h1>Servico autorizado DR4-AT</h1>
+Connection closed by foreign host.

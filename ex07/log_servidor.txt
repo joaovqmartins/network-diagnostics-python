@@ -1,0 +1,15 @@
+[SERVIDOR] {"ts": "2026-12-14T12:42:08.788+00:00", "evento": "servidor_iniciado", "endereco": "127.0.0.1:9009", "timeout_leitura": 3.0}
+[SERVIDOR] {"ts": "2026-12-14T12:42:09.775+00:00", "evento": "conexao_aberta", "cliente": "127.0.0.1:42576"}
+[SERVIDOR] {"ts": "2026-12-14T12:42:09.775+00:00", "evento": "mensagem_ok", "cliente": "127.0.0.1:42576", "seq": 1, "declarado": 12, "recebido": 12, "conteudo": "ola servidor"}
+[SERVIDOR] {"ts": "2026-12-14T12:42:09.775+00:00", "evento": "mensagem_ok", "cliente": "127.0.0.1:42576", "seq": 2, "declarado": 33, "recebido": 33, "conteudo": "segunda mensagem na mesma conexao"}
+[SERVIDOR] {"ts": "2026-12-14T12:42:09.776+00:00", "evento": "mensagem_ok", "cliente": "127.0.0.1:42576", "seq": 3, "declarado": 300, "recebido": 300, "conteudo": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+[SERVIDOR] {"ts": "2026-12-14T12:42:09.776+00:00", "evento": "conexao_fechada", "cliente": "127.0.0.1:42576", "mensagens": 3}
+[SERVIDOR] {"ts": "2026-12-14T12:42:10.312+00:00", "evento": "conexao_aberta", "cliente": "127.0.0.1:42592"}
+[SERVIDOR] {"ts": "2026-12-14T12:42:13.316+00:00", "evento": "erro_framing", "cliente": "127.0.0.1:42592", "seq": 1, "codigo": "TAMANHO_INCONSISTENTE", "declarado": 100, "recebido": 40}
+[SERVIDOR] {"ts": "2026-12-14T12:42:13.317+00:00", "evento": "conexao_fechada", "cliente": "127.0.0.1:42592", "mensagens": 1}
+[SERVIDOR] {"ts": "2026-12-14T12:42:13.849+00:00", "evento": "conexao_aberta", "cliente": "127.0.0.1:47384"}
+[SERVIDOR] {"ts": "2026-12-14T12:42:13.849+00:00", "evento": "erro_framing", "cliente": "127.0.0.1:47384", "seq": 1, "codigo": "CRC_INVALIDO", "declarado": 10, "recebido": 10, "crc_declarado": 1711539572, "crc_calculado": 1236292039}
+[SERVIDOR] {"ts": "2026-12-14T12:42:13.850+00:00", "evento": "conexao_fechada", "cliente": "127.0.0.1:47384", "mensagens": 1}
+[SERVIDOR] {"ts": "2026-12-14T12:42:14.384+00:00", "evento": "conexao_aberta", "cliente": "127.0.0.1:47386"}
+[SERVIDOR] {"ts": "2026-12-14T12:42:14.384+00:00", "evento": "erro_framing", "cliente": "127.0.0.1:47386", "seq": 1, "codigo": "TAMANHO_EXCEDE_MAXIMO", "declarado": 10485760, "maximo": 65536}
+[SERVIDOR] {"ts": "2026-12-14T12:42:14.386+00:00", "evento": "conexao_fechada", "cliente": "127.0.0.1:47386", "mensagens": 1}

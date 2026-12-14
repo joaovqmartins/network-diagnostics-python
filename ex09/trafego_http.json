@@ -1,0 +1,205 @@
+[
+ {
+  "porta_cliente": 47104,
+  "metodo": "GET",
+  "alvo": "/saude",
+  "linha": "GET /saude HTTP/1.1",
+  "status": 200
+ },
+ {
+  "porta_cliente": 47106,
+  "metodo": "GET",
+  "alvo": "/saude",
+  "linha": "GET /saude HTTP/1.1",
+  "status": 200
+ },
+ {
+  "porta_cliente": 47118,
+  "metodo": "GET",
+  "alvo": "/saude",
+  "linha": "GET /saude HTTP/1.1",
+  "status": 200
+ },
+ {
+  "porta_cliente": 47130,
+  "metodo": "GET",
+  "alvo": "/",
+  "linha": "GET / HTTP/1.1",
+  "status": 200
+ },
+ {
+  "porta_cliente": 47132,
+  "metodo": "GET",
+  "alvo": "/hora",
+  "linha": "GET /hora HTTP/1.1",
+  "status": 200
+ },
+ {
+  "porta_cliente": 47138,
+  "metodo": "GET",
+  "alvo": "/itens",
+  "linha": "GET /itens HTTP/1.1",
+  "status": 200
+ },
+ {
+  "porta_cliente": 47150,
+  "metodo": "GET",
+  "alvo": "/itens",
+  "linha": "GET /itens HTTP/1.1",
+  "status": 200
+ },
+ {
+  "porta_cliente": 47160,
+  "metodo": "GET",
+  "alvo": "/itens/1",
+  "linha": "GET /itens/1 HTTP/1.1",
+  "status": 200
+ },
+ {
+  "porta_cliente": 47170,
+  "metodo": "POST",
+  "alvo": "/itens",
+  "linha": "POST /itens HTTP/1.1",
+  "status": 201
+ },
+ {
+  "porta_cliente": 47178,
+  "metodo": "POST",
+  "alvo": "/itens",
+  "linha": "POST /itens HTTP/1.1",
+  "status": 400
+ },
+ {
+  "porta_cliente": 47186,
+  "metodo": "POST",
+  "alvo": "/itens",
+  "linha": "POST /itens HTTP/1.1",
+  "status": 415
+ },
+ {
+  "porta_cliente": 47190,
+  "metodo": "POST",
+  "alvo": "/eco",
+  "linha": "POST /eco HTTP/1.1",
+  "status": 200
+ },
+ {
+  "porta_cliente": 47192,
+  "metodo": "DELETE",
+  "alvo": "/itens/2",
+  "linha": "DELETE /itens/2 HTTP/1.1",
+  "status": 204
+ },
+ {
+  "porta_cliente": 47208,
+  "metodo": "DELETE",
+  "alvo": "/itens/99",
+  "linha": "DELETE /itens/99 HTTP/1.1",
+  "status": 404
+ },
+ {
+  "porta_cliente": 47218,
+  "metodo": "DELETE",
+  "alvo": "/saude",
+  "linha": "DELETE /saude HTTP/1.1",
+  "status": 405
+ },
+ {
+  "porta_cliente": 47220,
+  "metodo": "PUT",
+  "alvo": "/hora",
+  "linha": "PUT /hora HTTP/1.1",
+  "status": 411
+ },
+ {
+  "porta_cliente": 47236,
+  "metodo": "FOO",
+  "alvo": "/itens",
+  "linha": "FOO /itens HTTP/1.1",
+  "status": 501
+ },
+ {
+  "porta_cliente": 47252,
+  "metodo": "BREW",
+  "alvo": "/",
+  "linha": "BREW / HTTP/1.1",
+  "status": 501
+ },
+ {
+  "porta_cliente": 47256,
+  "metodo": "POST",
+  "alvo": "/eco",
+  "linha": "POST /eco HTTP/1.1",
+  "status": 413
+ },
+ {
+  "porta_cliente": 47268,
+  "metodo": "GET",
+  "alvo": "/",
+  "linha": "GET / HTTP/1.1",
+  "status": 400
+ },
+ {
+  "porta_cliente": 47282,
+  "metodo": "XYZ\u0001\u0002",
+  "alvo": "-",
+  "linha": "XYZ\u0001\u0002",
+  "status": 400
+ },
+ {
+  "porta_cliente": 47286,
+  "metodo": "GET",
+  "alvo": "/",
+  "linha": "GET / HTTP/2.0",
+  "status": 505
+ },
+ {
+  "porta_cliente": 48812,
+  "metodo": "GET",
+  "alvo": "/admin",
+  "linha": "GET /admin HTTP/1.1",
+  "status": 404
+ },
+ {
+  "porta_cliente": 48816,
+  "metodo": "GET",
+  "alvo": "/.env",
+  "linha": "GET /.env HTTP/1.1",
+  "status": 404
+ },
+ {
+  "porta_cliente": 48822,
+  "metodo": "GET",
+  "alvo": "/wp-login.php",
+  "linha": "GET /wp-login.php HTTP/1.1",
+  "status": 404
+ },
+ {
+  "porta_cliente": 48828,
+  "metodo": "GET",
+  "alvo": "/phpmyadmin",
+  "linha": "GET /phpmyadmin HTTP/1.1",
+  "status": 404
+ },
+ {
+  "porta_cliente": 48834,
+  "metodo": "GET",
+  "alvo": "/config.json",
+  "linha": "GET /config.json HTTP/1.1",
+  "status": 404
+ },
+ {
+  "porta_cliente": 48846,
+  "metodo": "GET",
+  "alvo": "/.git/HEAD",
+  "linha": "GET /.git/HEAD HTTP/1.1",
+  "status": 404
+ },
+ {
+  "porta_cliente": 48860,
+  "metodo": "GET",
+  "alvo": "/backup.zip",
+  "linha": "GET /backup.zip HTTP/1.1",
+  "status": 404
+ }
+]

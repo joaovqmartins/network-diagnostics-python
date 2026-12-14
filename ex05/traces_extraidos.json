@@ -1,0 +1,64 @@
+{
+  "trace_sem_redirect.txt": [
+    {
+      "metodo": "GET",
+      "path": "/project/dnspython/",
+      "versao": "HTTP/1.1",
+      "host": "pypi.org",
+      "ip_remoto": "151.101.64.223",
+      "porta": 80,
+      "tls": null,
+      "status": 301,
+      "headers_resposta": {
+        "content-length": "0",
+        "server": "Varnish",
+        "location": "https://pypi.org/project/dnspython/",
+        "date": "Mon, 14 Dec 2026 12:39:47 GMT",
+        "x-served-by": "cache-chi-kigq8000118-CHI",
+        "x-cache": "HIT"
+      },
+      "reason": "Moved Permanently"
+    }
+  ],
+  "trace_com_redirect.txt": [
+    {
+      "metodo": "GET",
+      "path": "/project/dnspython/",
+      "versao": "HTTP/1.1",
+      "host": "pypi.org",
+      "ip_remoto": "151.101.64.223",
+      "porta": 80,
+      "tls": null,
+      "status": 301,
+      "headers_resposta": {
+        "content-length": "0",
+        "server": "Varnish",
+        "location": "https://pypi.org/project/dnspython/",
+        "date": "Mon, 14 Dec 2026 12:39:47 GMT",
+        "x-served-by": "cache-chi-klot8100025-CHI",
+        "x-cache": "HIT"
+      },
+      "reason": "Moved Permanently"
+    },
+    {
+      "metodo": "GET",
+      "path": "/project/dnspython/",
+      "versao": "HTTP/2",
+      "host": "pypi.org",
+      "ip_remoto": "151.101.64.223",
+      "porta": 443,
+      "tls": "TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519 / RSASSA-PSS",
+      "status": 200,
+      "headers_resposta": {
+        "server": "gunicorn",
+        "content-type": "text/html; charset=UTF-8",
+        "date": "Mon, 14 Dec 2026 12:39:47 GMT",
+        "x-served-by": "cache-iad-kiad7000040-IAD, cache-iad-kiad7000040-IA",
+        "x-cache": "MISS, HIT, MISS",
+        "strict-transport-security": "max-age=31536000; includeSubDomains;",
+        "content-length": "169055"
+      },
+      "reason": ""
+    }
+  ]
+}

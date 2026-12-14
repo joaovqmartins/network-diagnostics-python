@@ -1,0 +1,22 @@
+Total de requisicoes registradas: 29
+
+[a] Endpoints mais acessados (caminho sem query):
+      6x  /itens
+      4x  /saude
+      4x  /
+      2x  /hora
+      2x  /eco
+    => MAIS ACESSADO: /itens (6 acessos)
+
+[b] Metodos invalidos (501 = metodo desconhecido; 405 = metodo nao permitido no endpoint):
+    2026-12-14T12:44:39.440+00:00  127.0.0.1  DELETE   /saude         -> 405
+    2026-12-14T12:44:39.458+00:00  127.0.0.1  FOO      /itens         -> 501
+    2026-12-14T12:44:39.470+00:00  127.0.0.1  BREW     /              -> 501
+
+[c] Padrao anomalo 'VARREDURA' (>= 5 x 404 distintos/IP em 10s):
+    ALERTA: 127.0.0.1 -> 8 caminhos 404 distintos em 6.19s: ['/.env', '/.git/HEAD', '/admin', '/backup.zip', '/config.json', '/itens/99', '/phpmyadmin', '/wp-login.php']
+
+Distribuicao de status: {200: 9, 201: 1, 204: 1, 400: 3, 404: 8, 405: 1, 411: 1, 413: 1, 415: 1, 501: 2, 505: 1}
+
+[coerencia] log do servidor x trafego capturado (chave = porta efemera do cliente):
+    29/29 registros coerentes (mesmo metodo e status no log e no fio)

@@ -1,0 +1,29 @@
+### PARTE 1 - HOSTNAME TEMPORARIO
+[antes] hostname=vm | /proc/sys/kernel/hostname=vm | uname -n=vm
+[antes] /etc/hostname (persistente) = vm
++ hostname jvm-dr4-at   (altera so o kernel/UTS; nao toca /etc/hostname -> some no reboot)
+[depois] hostname=jvm-dr4-at | /proc/sys/kernel/hostname=jvm-dr4-at | uname -n=jvm-dr4-at
+[depois] /etc/hostname (persistente) = vm
+[depois] getent hosts jvm-dr4-at -> '' (vazio: nome novo ainda nao resolvivel)
+
+### PARTE 2 - OVERRIDE CONTROLADO EM /etc/hosts
+[antes] sha256 /etc/hosts = 6ddf9e4f40a00c9c
+[antes] getent hosts pypi.org      -> 151.101.192.223 pypi.org
+[antes] getent hosts api.dr4.local -> ''
+[nsswitch] hosts:          files dns   (files antes de dns => /etc/hosts tem prioridade)
++ entradas adicionadas:
+# AT-DR4 override temporario
+127.0.1.1 jvm-dr4-at
+127.0.0.1 api.dr4.local
+198.51.100.20 pypi.org
+[override] getent hosts jvm-dr4-at     -> 127.0.1.1       jvm-dr4-at
+[override] getent hosts api.dr4.local -> 127.0.0.1       api.dr4.local
+[override] getent hosts pypi.org      -> 198.51.100.20   pypi.org   (sequestra o DNS)
+[override] dig +short pypi.org        -> 151.101.192.223   (dig ignora /etc/hosts: consulta DNS direto)
+[override] curl -m3 http://pypi.org   -> 198.51.100.20 301
+
+### PARTE 3 - REVERSAO
+[revertido] hostname=vm
+[revertido] sha256 /etc/hosts = 6ddf9e4f40a00c9c  (igual ao inicial)
+[revertido] getent hosts pypi.org      -> 151.101.192.223 pypi.org
+[revertido] getent hosts api.dr4.local -> ''
