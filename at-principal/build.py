@@ -21,7 +21,7 @@ def ler(arq, faixa=None):
     return linhas
 
 
-REPO = "https://github.com/joaovqmartins/network-diagnostics-python/blob/main"
+REPO = "https://github.com/joaovqmartins/network-diagnostics-python/blob/main/at-principal"
 
 
 def faixas(arq, spec):

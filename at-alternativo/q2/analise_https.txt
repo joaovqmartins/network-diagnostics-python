@@ -1,0 +1,81 @@
+Arquivo captura_https.pcap: 30 segmentos TCP unicos
+
+  #  origem -> destino flags  payload
+  1   47330 -> 8443    S            0
+  2    8443 -> 47330   SA           0
+  3   47330 -> 8443    A            0
+  4   47330 -> 8443    PA        1516
+  5    8443 -> 47330   A            0
+  6    8443 -> 47330   PA        2597
+  7   47330 -> 8443    A            0
+  8   47330 -> 8443    PA          80
+  9    8443 -> 47330   PA         255
+ 10   47330 -> 8443    PA         174
+ 11    8443 -> 47330   PA         255
+ 12    8443 -> 47330   FPA        213
+ 13   47330 -> 8443    A            0
+ 14   47330 -> 8443    PA          24
+ 15    8443 -> 47330   R            0
+ 16   47340 -> 8443    S            0
+ 17    8443 -> 47340   SA           0
+ 18   47340 -> 8443    A            0
+ 19   47340 -> 8443    PA        1516
+ 20    8443 -> 47340   A            0
+ 21    8443 -> 47340   PA        2597
+ 22   47340 -> 8443    A            0
+ 23   47340 -> 8443    PA          80
+ 24    8443 -> 47340   PA         255
+ 25   47340 -> 8443    PA         220
+ 26    8443 -> 47340   PA         255
+ 27    8443 -> 47340   FPA        260
+ 28   47340 -> 8443    A            0
+ 29   47340 -> 8443    PA          24
+ 30    8443 -> 47340   R            0
+
+--- conexao cliente:47330 C->S: 1794 bytes | entropia 7.78 bits/byte ---
+   registro TLS: Handshake        TLS1.0   1511 B ClientHello (SNI em claro: localhost)
+   registro TLS: ChangeCipherSpec TLS1.2      1 B 
+   registro TLS: ApplicationData  TLS1.2     69 B 
+   registro TLS: ApplicationData  TLS1.2    169 B 
+   registro TLS: ApplicationData  TLS1.2     19 B 
+   amostra (hex): e9 14 26 ff 56 ae 1d 35 c7 82 75 0b 6b 85 63 b2 ae 53 f3 ba f8 8e aa 78 17 03 03 00 13 9e 7d d4 ...
+
+--- conexao cliente:47330 S->C: 3320 bytes | entropia 7.93 bits/byte ---
+   registro TLS: Handshake        TLS1.2   1210 B ServerHello (troca de chaves: X25519MLKEM768 (hibrido pos-quantico), 1120 B de chave) (versao real: TLS1.3)
+   registro TLS: ChangeCipherSpec TLS1.2      1 B 
+   registro TLS: ApplicationData  TLS1.2     23 B 
+   registro TLS: ApplicationData  TLS1.2    983 B 
+   registro TLS: ApplicationData  TLS1.2    281 B 
+   registro TLS: ApplicationData  TLS1.2     69 B 
+   registro TLS: ApplicationData  TLS1.2    250 B 
+   registro TLS: ApplicationData  TLS1.2    250 B 
+   registro TLS: ApplicationData  TLS1.2    208 B 
+   amostra (hex): aa ba e0 b3 20 84 d8 0f 6c fe 3c bb a2 1d 78 b7 a3 3f b7 f0 79 2e 61 a3 02 3e ff ea 2b 3b ab 81 ...
+
+--- conexao cliente:47340 C->S: 1840 bytes | entropia 7.78 bits/byte ---
+   registro TLS: Handshake        TLS1.0   1511 B ClientHello (SNI em claro: localhost)
+   registro TLS: ChangeCipherSpec TLS1.2      1 B 
+   registro TLS: ApplicationData  TLS1.2     69 B 
+   registro TLS: ApplicationData  TLS1.2    215 B 
+   registro TLS: ApplicationData  TLS1.2     19 B 
+   amostra (hex): 79 87 db f7 3e 8f 45 ba b2 85 04 da c1 c3 74 71 16 f1 3e d8 89 3a 1f 75 17 03 03 00 13 c6 78 7d ...
+
+--- conexao cliente:47340 S->C: 3367 bytes | entropia 7.93 bits/byte ---
+   registro TLS: Handshake        TLS1.2   1210 B ServerHello (troca de chaves: X25519MLKEM768 (hibrido pos-quantico), 1120 B de chave) (versao real: TLS1.3)
+   registro TLS: ChangeCipherSpec TLS1.2      1 B 
+   registro TLS: ApplicationData  TLS1.2     23 B 
+   registro TLS: ApplicationData  TLS1.2    983 B 
+   registro TLS: ApplicationData  TLS1.2    281 B 
+   registro TLS: ApplicationData  TLS1.2     69 B 
+   registro TLS: ApplicationData  TLS1.2    250 B 
+   registro TLS: ApplicationData  TLS1.2    250 B 
+   registro TLS: ApplicationData  TLS1.2    255 B 
+   amostra (hex): d5 b8 01 47 d6 6f 1d 82 8e 7f b9 0f ed 1a c9 18 13 4b 87 4b d3 5f 41 0c df d1 b1 99 0b a1 01 0e ...
+
+=== Busca por dados sensiveis nos bytes capturados ===
+   senha        : nao encontrado
+   Infnet       : nao encontrado
+   token_sessao : nao encontrado
+   saldo        : nao encontrado
+   usuario      : nao encontrado
+Entropia de todo o payload: 7.95 bits/byte (10321 bytes)

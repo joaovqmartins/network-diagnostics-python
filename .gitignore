@@ -7,3 +7,7 @@ CAPA.docx
 .env
 relatorio_*.json
 !ex12/relatorio_valido.json
+
+# chaves privadas de laboratorio (geradas pelos scripts)
+*.key
+chave.pem

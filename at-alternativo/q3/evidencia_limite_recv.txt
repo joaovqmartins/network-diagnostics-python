@@ -1,0 +1,3 @@
+recv(1024) unico: 1020 bytes de corpo recebidos; o servidor declarou 4099 bytes
+json.loads falha -> Unterminated string starting at (JSON truncado)
+com recv_exato (prefixo de tamanho): JSON completo, 40 processos de 85

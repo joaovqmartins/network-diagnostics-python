@@ -1,0 +1,5 @@
+[servidor] HTTPS ouvindo em 127.0.0.1:8443
+[servidor] TLS negociado com ('127.0.0.1', 47330): TLSv1.3 / TLS_AES_256_GCM_SHA384
+[servidor] 127.0.0.1:47330 -> GET / HTTP/1.1  corpo=''
+[servidor] TLS negociado com ('127.0.0.1', 47340): TLSv1.3 / TLS_AES_256_GCM_SHA384
+[servidor] 127.0.0.1:47340 -> POST /login HTTP/1.1  corpo='usuario=joao.victor&senha=Infnet%402026'

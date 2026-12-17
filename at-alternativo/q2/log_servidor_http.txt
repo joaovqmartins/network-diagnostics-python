@@ -1,0 +1,3 @@
+[servidor] HTTP ouvindo em 127.0.0.1:8080
+[servidor] 127.0.0.1:45920 -> GET / HTTP/1.1  corpo=''
+[servidor] 127.0.0.1:45928 -> POST /login HTTP/1.1  corpo='usuario=joao.victor&senha=Infnet%402026'

@@ -1,0 +1,17 @@
+[cliente] GET /
+HTTP/1.1 200 OK
+Server: DR4-socket
+Content-Type: application/json; charset=utf-8
+Content-Length: 66
+Connection: close
+
+{"mensagem": "Ola do servidor DR4", "hora": "2026-12-16T22:30:47"}
+
+[cliente] POST /login
+HTTP/1.1 200 OK
+Server: DR4-socket
+Content-Type: application/json; charset=utf-8
+Content-Length: 112
+Connection: close
+
+{"status": "autenticado", "usuario": "joao.victor", "token_sessao": "f3a9c2e17b8d4e05", "saldo": "R$ 12.345,67"}

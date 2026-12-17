@@ -1,0 +1,16 @@
+versao,workers,execucao,tempo_s,hosts_ativos
+Monothread,1,1,247.71,7
+Monothread,1,2,247.73,7
+Monothread,1,3,247.72,7
+Multithread,64,1,4.08,7
+Multithread,64,2,4.09,7
+Multithread,64,3,4.1,7
+Multiprocessos,2,1,124.38,7
+Multiprocessos,2,2,124.36,7
+Multiprocessos,2,3,124.37,7
+Multithread,2,1,124.33,7
+Multithread,2,2,124.34,7
+Multithread,2,3,124.33,7
+Multiprocessos,64,1,4.22,7
+Multiprocessos,64,2,4.22,7
+Multiprocessos,64,3,4.21,7

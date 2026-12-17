@@ -1,0 +1,58 @@
+################ Cenario A_loopback ################
+[sniffer] iface=lo (MTU 65536) filtro='tcp port 6000' tempo=5s
+[cliente] 127.0.0.1:39816 -> 127.0.0.1:6000 | MSS pedido=padrao | MSS efetivo no cliente = 32741 B
+[cliente] 20000 bytes enviados
+
+[1/3] SYN      127.0.0.1:39816 -> 127.0.0.1:6000  seq=840538540 ack=0  janela=65495  opcoes={'MSS': 65495, 'SACK': 'permitido', 'Timestamps': 'sim (+12 B por segmento)', 'WScale': '10 (x1024)'}
+[2/3] SYN-ACK  127.0.0.1:6000 -> 127.0.0.1:39816  seq=3113188563 ack=840538541 (= ISN_cliente+1 OK)  janela=65483  opcoes={'MSS': 65495, 'SACK': 'permitido', 'Timestamps': 'sim (+12 B por segmento)', 'WScale': '10 (x1024)'}
+[3/3] ACK      127.0.0.1:39816 -> 127.0.0.1:6000  seq=840538541 ack=3113188564 (seq/ack conferem)  -> CONEXAO ESTABELECIDA
+      MSS cliente=65495 | MSS servidor=65495 | MSS efetivo (menor) = 65495 B | MTU da interface = 65536 -> MTU-20(IP)-20(TCP) = 65496
+      dados: maior payload observado num segmento = 20000 B (FIN do cliente, conexao encerrando)
+
+[sniffer] 16 pacotes gravados em hs_A_loopback.pcap
+
+################ Cenario B_ethernet ################
+[sniffer] iface=br-lab (MTU 1500) filtro='tcp port 6000' tempo=5s
+[cliente] 10.2.12.70:44342 -> 10.2.12.1:6000 | MSS pedido=padrao | MSS efetivo no cliente = 1448 B
+[cliente] 20000 bytes enviados
+
+[1/3] SYN      10.2.12.70:44342 -> 10.2.12.1:6000  seq=3063645581 ack=0  janela=64240  opcoes={'MSS': 1460, 'SACK': 'permitido', 'Timestamps': 'sim (+12 B por segmento)', 'WScale': '10 (x1024)'}
+[2/3] SYN-ACK  10.2.12.1:6000 -> 10.2.12.70:44342  seq=2580564406 ack=3063645582 (= ISN_cliente+1 OK)  janela=65160  opcoes={'MSS': 1460, 'SACK': 'permitido', 'Timestamps': 'sim (+12 B por segmento)', 'WScale': '10 (x1024)'}
+[3/3] ACK      10.2.12.70:44342 -> 10.2.12.1:6000  seq=3063645582 ack=2580564407 (seq/ack conferem)  -> CONEXAO ESTABELECIDA
+      MSS cliente=1460 | MSS servidor=1460 | MSS efetivo (menor) = 1460 B | MTU da interface = 1500 -> MTU-20(IP)-20(TCP) = 1460
+      dados: maior payload observado num segmento = 7240 B (FIN do cliente, conexao encerrando)
+
+[sniffer] 12 pacotes gravados em hs_B_ethernet.pcap
+
+################ Cenario B2_ethernet_sem_offload ################
+[sniffer] iface=br-lab (MTU 1500) filtro='tcp port 6000' tempo=5s
+[cliente] 10.2.12.70:49924 -> 10.2.12.1:6000 | MSS pedido=padrao | MSS efetivo no cliente = 1448 B
+[cliente] 20000 bytes enviados
+
+[1/3] SYN      10.2.12.70:49924 -> 10.2.12.1:6000  seq=87780462 ack=0  janela=64240  opcoes={'MSS': 1460, 'SACK': 'permitido', 'Timestamps': 'sim (+12 B por segmento)', 'WScale': '10 (x1024)'}
+[2/3] SYN-ACK  10.2.12.1:6000 -> 10.2.12.70:49924  seq=1677442020 ack=87780463 (= ISN_cliente+1 OK)  janela=65160  opcoes={'MSS': 1460, 'SACK': 'permitido', 'Timestamps': 'sim (+12 B por segmento)', 'WScale': '10 (x1024)'}
+[3/3] ACK      10.2.12.70:49924 -> 10.2.12.1:6000  seq=87780463 ack=1677442021 (seq/ack conferem)  -> CONEXAO ESTABELECIDA
+      MSS cliente=1460 | MSS servidor=1460 | MSS efetivo (menor) = 1460 B | MTU da interface = 1500 -> MTU-20(IP)-20(TCP) = 1460
+      dados: maior payload observado num segmento = 1448 B (FIN do cliente, conexao encerrando)
+
+[sniffer] 34 pacotes gravados em hs_B2_ethernet_sem_offload.pcap
+
+################ Cenario C_mss536 ################
+[sniffer] iface=br-lab (MTU 1500) filtro='tcp port 6000' tempo=5s
+[cliente] 10.2.12.70:49940 -> 10.2.12.1:6000 | MSS pedido=536 | MSS efetivo no cliente = 524 B
+[cliente] 20000 bytes enviados
+
+[1/3] SYN      10.2.12.70:49940 -> 10.2.12.1:6000  seq=892444957 ack=0  janela=65392  opcoes={'MSS': 536, 'SACK': 'permitido', 'Timestamps': 'sim (+12 B por segmento)', 'WScale': '10 (x1024)'}
+[2/3] SYN-ACK  10.2.12.1:6000 -> 10.2.12.70:49940  seq=3667793436 ack=892444958 (= ISN_cliente+1 OK)  janela=65160  opcoes={'MSS': 1460, 'SACK': 'permitido', 'Timestamps': 'sim (+12 B por segmento)', 'WScale': '10 (x1024)'}
+[3/3] ACK      10.2.12.70:49940 -> 10.2.12.1:6000  seq=892444958 ack=3667793437 (seq/ack conferem)  -> CONEXAO ESTABELECIDA
+      MSS cliente=536 | MSS servidor=1460 | MSS efetivo (menor) = 536 B | MTU da interface = 1500 -> MTU-20(IP)-20(TCP) = 1460
+      dados: maior payload observado num segmento = 524 B (FIN do cliente, conexao encerrando)
+
+[sniffer] 64 pacotes gravados em hs_C_mss536.pcap
+
+######## log do servidor
+[servidor] ouvindo em 0.0.0.0:6000
+[servidor] conexao de 127.0.0.1:39816 | MSS efetivo no servidor = 32768 B | recebidos 20000 B
+[servidor] conexao de 10.2.12.70:44342 | MSS efetivo no servidor = 1448 B | recebidos 20000 B
+[servidor] conexao de 10.2.12.70:49924 | MSS efetivo no servidor = 1448 B | recebidos 20000 B
+[servidor] conexao de 10.2.12.70:49940 | MSS efetivo no servidor = 524 B | recebidos 20000 B

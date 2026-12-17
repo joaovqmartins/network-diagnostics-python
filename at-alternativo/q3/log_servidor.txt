@@ -1,0 +1,11 @@
+22:31:23 [servidor] ouvindo em 127.0.0.1:5000
+22:31:24 [servidor] cliente conectado 127.0.0.1:34450
+22:31:25 [servidor] 127.0.0.1:34450 opcao=1 status=ok resposta=277 bytes
+22:31:25 [servidor] 127.0.0.1:34450 opcao=2 status=ok resposta=258 bytes
+22:31:25 [servidor] 127.0.0.1:34450 opcao=3 status=ok resposta=1290 bytes
+22:31:25 [servidor] 127.0.0.1:34450 opcao=4 status=ok resposta=4100 bytes
+22:31:26 [servidor] 127.0.0.1:34450 opcao=5 status=ok resposta=617 bytes
+22:31:26 [servidor] 127.0.0.1:34450 opcao=6 status=ok resposta=2530 bytes
+22:31:26 [servidor] 127.0.0.1:34450 opcao=7 status=ok resposta=389 bytes
+22:31:26 [servidor] 127.0.0.1:34450 opcao=9 status=erro resposta=53 bytes
+22:31:26 [servidor] cliente desconectado 127.0.0.1:34450

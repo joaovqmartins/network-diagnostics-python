@@ -10,7 +10,7 @@ Todas as evidências deste documento são saídas **reais** dos scripts executad
 
 Particularidades do ambiente que aparecem nas evidências e são tratadas nas análises: (1) o kernel **não possui pilha IPv6** (`/proc/sys/net/ipv6` inexistente); (2) o endereçamento é **estático** (não há cliente DHCP); (3) a porta `2024/tcp` pertence à infraestrutura da VM e o processo dono não é visível neste namespace; (4) as portas `28471`, `36531` e `38205` em loopback são do agente/proxy de saída do ambiente e foram excluídas dos filtros de captura.
 
-**Código-fonte completo:** <https://github.com/joaovqmartins/network-diagnostics-python>
+**Código-fonte completo:** <https://github.com/joaovqmartins/network-diagnostics-python/tree/main/at-principal>
 
 Neste documento aparecem os **trechos essenciais** de cada implementação (as funções que resolvem cada requisito), as evidências das execuções e as análises. O código completo, os scripts de execução, as capturas `.pcap` e todos os logs estão no repositório, organizados em um diretório por exercício (`ex01` … `ex12`) — cada trecho indica o arquivo e as linhas correspondentes.
 

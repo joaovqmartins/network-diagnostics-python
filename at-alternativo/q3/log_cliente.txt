@@ -1,0 +1,203 @@
+Conectado a 127.0.0.1:5000
+
+========= Monitor do servidor (psutil) =========
+ 1. CPUs                    5. Processos Top 5 CPU
+ 2. Memoria RAM e virtual   6. Redes
+ 3. Discos                  7. Sistema (opcao livre)
+ 4. Processos               8. Sair
+================================================
+Escolha uma opcao: > 1
+
+>>> CPUs (coletado em 1003.8 ms)
+  modelo: x86_64
+  nucleos_fisicos: 2
+  nucleos_logicos: 2
+  frequencia_mhz: 2100.0
+  uso_total_percent: 1.0
+  uso_por_nucleo_percent: [0.0, 0.0]
+  carga_media_1_5_15min: [0.21, 0.31, 0.2]
+
+========= Monitor do servidor (psutil) =========
+ 1. CPUs                    5. Processos Top 5 CPU
+ 2. Memoria RAM e virtual   6. Redes
+ 3. Discos                  7. Sistema (opcao livre)
+ 4. Processos               8. Sair
+================================================
+Escolha uma opcao: > 2
+
+>>> Memoria RAM e virtual (coletado em 0.3 ms)
+  ram:
+    total_gib: 7.84
+    disponivel_gib: 7.38
+    usada_gib: 0.45
+    uso_percent: 5.8
+  virtual_swap:
+    total_gib: 0.0
+    usada_gib: 0.0
+    uso_percent: 0.0
+
+========= Monitor do servidor (psutil) =========
+ 1. CPUs                    5. Processos Top 5 CPU
+ 2. Memoria RAM e virtual   6. Redes
+ 3. Discos                  7. Sistema (opcao livre)
+ 4. Processos               8. Sair
+================================================
+Escolha uma opcao: > 3
+
+>>> Discos (coletado em 0.6 ms)
+  - dispositivo=/dev/vda | montagem=/ | sistema_arquivos=ext4 | total_gib=251.97 | livre_gib=57.36 | uso_percent=20.5
+  - dispositivo=/dev/vdb | montagem=/opt/rclone | sistema_arquivos=squashfs | total_gib=0.01 | livre_gib=0.0 | uso_percent=100.0
+  - dispositivo=/dev/vdc | montagem=/opt/claude-code | sistema_arquivos=ext4 | total_gib=0.32 | livre_gib=0.02 | uso_percent=92.7
+  - dispositivo=/dev/vdd | montagem=/opt/env-runner | sistema_arquivos=ext4 | total_gib=0.05 | livre_gib=0.02 | uso_percent=67.7
+  - dispositivo=/dev/vde | montagem=/mnt/skills/public | sistema_arquivos=squashfs | total_gib=0.0 | livre_gib=0.0 | uso_percent=100.0
+  - dispositivo=/dev/vdf | montagem=/mnt/skills/examples | sistema_arquivos=squashfs | total_gib=0.01 | livre_gib=0.0 | uso_percent=100.0
+  - dispositivo=/dev/vda | montagem=/var/lib/claude-uploads/1581a994bd15607e.disk | sistema_arquivos=ext4 | total_gib=251.97 | livre_gib=57.36 | uso_percent=20.5
+  - dispositivo=/dev/vda | montagem=/run/netns | sistema_arquivos=ext4 | total_gib=251.97 | livre_gib=57.36 | uso_percent=20.5
+
+========= Monitor do servidor (psutil) =========
+ 1. CPUs                    5. Processos Top 5 CPU
+ 2. Memoria RAM e virtual   6. Redes
+ 3. Discos                  7. Sistema (opcao livre)
+ 4. Processos               8. Sair
+================================================
+Escolha uma opcao: > 4
+
+>>> Processos (coletado em 8.2 ms)
+  total_processos: 85
+  exibindo: 40
+  ordenado_por: memoria (RSS)
+  processos:
+    - pid=413 | nome=claude | usuario=root | estado=sleeping | memoria_mib=127.2
+    - pid=376 | nome=environment-manager | usuario=root | estado=sleeping | memoria_mib=34.7
+    - pid=363 | nome=rclone-filestore | usuario=root | estado=sleeping | memoria_mib=28.6
+    - pid=921 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=18.1
+    - pid=932 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=17.8
+    - pid=1780 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=17.6
+    - pid=1784 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=15.0
+    - pid=1747 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=14.3
+    - pid=1300 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=14.1
+    - pid=925 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=12.8
+    - pid=926 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=12.8
+    - pid=927 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=12.8
+    - pid=928 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=12.8
+    - pid=929 | nome=python3 | usuario=root | estado=sleeping | memoria_mib=12.8
+    - pid=1 | nome=process_api | usuario=root | estado=sleeping | memoria_mib=10.0
+    - pid=922 | nome=openssl | usuario=root | estado=sleeping | memoria_mib=8.0
+    - pid=924 | nome=sshd | usuario=root | estado=sleeping | memoria_mib=8.0
+    - pid=361 | nome=memfd:sbx-telem | usuario=64321 | estado=sleeping | memoria_mib=4.8
+    - pid=930 | nome=dnsmasq | usuario=nobody | estado=sleeping | memoria_mib=4.6
+    - pid=416 | nome=bash | usuario=root | estado=sleeping | memoria_mib=4.1
+    - pid=1776 | nome=bash | usuario=root | estado=sleeping | memoria_mib=3.6
+    - pid=469 | nome=bash | usuario=root | estado=sleeping | memoria_mib=3.4
+    - pid=1778 | nome=bash | usuario=root | estado=sleeping | memoria_mib=3.3
+    - pid=1787 | nome=ping | usuario=root | estado=sleeping | memoria_mib=2.5
+    - pid=380 | nome=sh | usuario=root | estado=sleeping | memoria_mib=1.5
+    - pid=2 | nome=kthreadd | usuario=root | estado=sleeping | memoria_mib=0.0
+    - pid=3 | nome=pool_workqueue_release | usuario=root | estado=sleeping | memoria_mib=0.0
+    - pid=4 | nome=kworker/R-rcu_gp | usuario=root | estado=idle | memoria_mib=0.0
+    - pid=5 | nome=kworker/R-sync_wq | usuario=root | estado=idle | memoria_mib=0.0
+    - pid=6 | nome=kworker/R-kvfree_rcu_reclaim | usuario=root | estado=idle | memoria_mib=0.0
+    - pid=7 | nome=kworker/R-slub_flushwq | usuario=root | estado=idle | memoria_mib=0.0
+    - pid=8 | nome=kworker/R-netns | usuario=root | estado=idle | memoria_mib=0.0
+    - pid=10 | nome=kworker/0:0H-events_highpri | usuario=root | estado=idle | memoria_mib=0.0
+    - pid=11 | nome=kworker/0:1-mm_percpu_wq | usuario=root | estado=idle | memoria_mib=0.0
+    - pid=12 | nome=kworker/u8:0-events_unbound | usuario=root | estado=idle | memoria_mib=0.0
+    - pid=13 | nome=kworker/R-mm_percpu_wq | usuario=root | estado=idle | memoria_mib=0.0
+    - pid=14 | nome=ksoftirqd/0 | usuario=root | estado=sleeping | memoria_mib=0.0
+    - pid=15 | nome=rcu_preempt | usuario=root | estado=idle | memoria_mib=0.0
+    - pid=16 | nome=rcu_exp_par_gp_kthread_worker/0 | usuario=root | estado=sleeping | memoria_mib=0.0
+    - pid=17 | nome=rcu_exp_gp_kthread_worker | usuario=root | estado=sleeping | memoria_mib=0.0
+
+========= Monitor do servidor (psutil) =========
+ 1. CPUs                    5. Processos Top 5 CPU
+ 2. Memoria RAM e virtual   6. Redes
+ 3. Discos                  7. Sistema (opcao livre)
+ 4. Processos               8. Sair
+================================================
+Escolha uma opcao: > 5
+
+>>> Processos - Top 5 CPU (coletado em 1006.5 ms)
+  janela_s: 1.0
+  nucleos_logicos: 2
+  top5:
+    - pid=1 | nome=process_api | cpu_percent_1_nucleo=1.0 | cpu_percent_maquina=0.5
+    - pid=1780 | nome=python3 | cpu_percent_1_nucleo=1.0 | cpu_percent_maquina=0.5
+    - pid=2 | nome=kthreadd | cpu_percent_1_nucleo=0.0 | cpu_percent_maquina=0.0
+    - pid=3 | nome=pool_workqueue_release | cpu_percent_1_nucleo=0.0 | cpu_percent_maquina=0.0
+    - pid=4 | nome=kworker/R-rcu_gp | cpu_percent_1_nucleo=0.0 | cpu_percent_maquina=0.0
+
+========= Monitor do servidor (psutil) =========
+ 1. CPUs                    5. Processos Top 5 CPU
+ 2. Memoria RAM e virtual   6. Redes
+ 3. Discos                  7. Sistema (opcao livre)
+ 4. Processos               8. Sair
+================================================
+Escolha uma opcao: > 6
+
+>>> Redes (coletado em 0.7 ms)
+  - interface=lo | ativa=True | mtu=65536 | bytes_enviados=659937704 | bytes_recebidos=659937704
+      enderecos: familia=IPv4 endereco=127.0.0.1 mascara=255.0.0.0
+      enderecos: familia=MAC endereco=00:00:00:00:00:00 mascara=None
+  - interface=eth0 | ativa=True | mtu=1400 | bytes_enviados=1435757 | bytes_recebidos=751222413
+      enderecos: familia=IPv4 endereco=192.0.2.2 mascara=255.255.255.0
+      enderecos: familia=MAC endereco=02:fc:00:00:00:01 mascara=None
+  - interface=br-lab | ativa=True | mtu=1500 | bytes_enviados=79668 | bytes_recebidos=9021
+      enderecos: familia=IPv4 endereco=10.2.12.1 mascara=255.255.255.0
+      enderecos: familia=MAC endereco=1e:73:02:7f:e8:d9 mascara=None
+  - interface=ifb0 | ativa=False | mtu=1500 | bytes_enviados=0 | bytes_recebidos=0
+      enderecos: familia=MAC endereco=0a:cf:ba:2c:17:8b mascara=None
+  - interface=ifb1 | ativa=False | mtu=1500 | bytes_enviados=0 | bytes_recebidos=0
+      enderecos: familia=MAC endereco=2e:f8:c4:4c:42:e5 mascara=None
+  - interface=vh10 | ativa=True | mtu=1500 | bytes_enviados=67754 | bytes_recebidos=2741
+      enderecos: familia=MAC endereco=26:e7:1b:7a:85:1a mascara=None
+  - interface=vh20 | ativa=True | mtu=1500 | bytes_enviados=65984 | bytes_recebidos=1750
+      enderecos: familia=MAC endereco=7e:60:a1:3a:2d:ad mascara=None
+  - interface=vh30 | ativa=True | mtu=1500 | bytes_enviados=66440 | bytes_recebidos=1928
+      enderecos: familia=MAC endereco=2a:fc:4d:e0:40:05 mascara=None
+  - interface=vh40 | ativa=True | mtu=1500 | bytes_enviados=66836 | bytes_recebidos=2160
+      enderecos: familia=MAC endereco=8e:01:97:ad:b4:4f mascara=None
+  - interface=vh50 | ativa=True | mtu=1500 | bytes_enviados=66092 | bytes_recebidos=1616
+      enderecos: familia=MAC endereco=3a:26:ed:17:35:94 mascara=None
+  - interface=vh60 | ativa=True | mtu=1500 | bytes_enviados=64230 | bytes_recebidos=84
+      enderecos: familia=MAC endereco=2a:cf:d1:b6:83:35 mascara=None
+  - interface=vh70 | ativa=True | mtu=1500 | bytes_enviados=65696 | bytes_recebidos=1444
+      enderecos: familia=MAC endereco=1e:73:02:7f:e8:d9 mascara=None
+
+========= Monitor do servidor (psutil) =========
+ 1. CPUs                    5. Processos Top 5 CPU
+ 2. Memoria RAM e virtual   6. Redes
+ 3. Discos                  7. Sistema (opcao livre)
+ 4. Processos               8. Sair
+================================================
+Escolha uma opcao: > 7
+
+>>> Sistema (opcao livre) (coletado em 3.1 ms)
+  hostname: vm
+  so: Linux
+  kernel: 6.18.44-fc-v2771
+  distribuicao: Ubuntu 24.04.5 LTS
+  arquitetura: x86_64
+  python: 3.13.18
+  boot: 2026-12-16T22:18:11
+  uptime_h: 0.22
+  usuarios_logados: []
+  tcp_em_escuta: [2024, 5000, 28471, 40815, 40999]
+  tcp_estabelecidas: 8
+
+========= Monitor do servidor (psutil) =========
+ 1. CPUs                    5. Processos Top 5 CPU
+ 2. Memoria RAM e virtual   6. Redes
+ 3. Discos                  7. Sistema (opcao livre)
+ 4. Processos               8. Sair
+================================================
+Escolha uma opcao: > 9
+[ERRO] opcao invalida: '9'
+
+========= Monitor do servidor (psutil) =========
+ 1. CPUs                    5. Processos Top 5 CPU
+ 2. Memoria RAM e virtual   6. Redes
+ 3. Discos                  7. Sistema (opcao livre)
+ 4. Processos               8. Sair
+================================================
+Escolha uma opcao: > 8
+Encerrando a conexao. Ate logo!

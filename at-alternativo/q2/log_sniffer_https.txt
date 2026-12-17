@@ -1,0 +1,1 @@
+[sniffer] 60 pacotes capturados em lo (filtro 'tcp port 8443') -> captura_https.pcap

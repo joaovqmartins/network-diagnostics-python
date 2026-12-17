@@ -1,0 +1,5 @@
+[servidor] ouvindo em 0.0.0.0:6000
+[servidor] conexao de 127.0.0.1:39816 | MSS efetivo no servidor = 32768 B | recebidos 20000 B
+[servidor] conexao de 10.2.12.70:44342 | MSS efetivo no servidor = 1448 B | recebidos 20000 B
+[servidor] conexao de 10.2.12.70:49924 | MSS efetivo no servidor = 1448 B | recebidos 20000 B
+[servidor] conexao de 10.2.12.70:49940 | MSS efetivo no servidor = 524 B | recebidos 20000 B

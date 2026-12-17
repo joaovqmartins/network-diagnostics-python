@@ -1,0 +1,14 @@
+===== Carga em C, 2 threads (pid=6111, nucleos=2) =====
+  top5:
+    - pid=6111 | nome=carga_c_2threads | cpu_percent_1_nucleo=198.2 | cpu_percent_maquina=99.1
+    - pid=1 | nome=process_api | cpu_percent_1_nucleo=1.0 | cpu_percent_maquina=0.5
+    - pid=2 | nome=kthreadd | cpu_percent_1_nucleo=0.0 | cpu_percent_maquina=0.0
+ps: 3 threads do SO, %CPU=197
+
+===== Carga em Python, 2 threads (pid=6125, nucleos=2) =====
+  top5:
+    - pid=6125 | nome=python3 | cpu_percent_1_nucleo=99.8 | cpu_percent_maquina=49.9
+    - pid=1 | nome=process_api | cpu_percent_1_nucleo=0.0 | cpu_percent_maquina=0.0
+    - pid=2 | nome=kthreadd | cpu_percent_1_nucleo=0.0 | cpu_percent_maquina=0.0
+ps: 3 threads do SO, %CPU=99.0
+

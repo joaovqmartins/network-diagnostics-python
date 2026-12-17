@@ -1,0 +1,1 @@
+[sniffer] 40 pacotes capturados em lo (filtro 'tcp port 8080') -> captura_http.pcap

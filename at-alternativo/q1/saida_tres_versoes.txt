@@ -1,0 +1,36 @@
+$ python3 scanner_monothread.py 10.2.12.0/24
+=== Monothread (workers=1) ===
+  10.2.12.1       nenhuma porta principal aberta
+  10.2.12.10      80/HTTP, 443/HTTPS
+  10.2.12.20      22/SSH
+  10.2.12.30      25/SMTP, 110/POP3
+  10.2.12.40      20/FTP-DATA, 21/FTP, 23/Telnet
+  10.2.12.50      53/DNS
+  10.2.12.70      nenhuma porta principal aberta
+Hosts ativos: 7 | Tempo total: 247.70 s
+
+$ python3 scanner_multithread.py 10.2.12.0/24 64
+=== Multithread (workers=64) ===
+  10.2.12.1       nenhuma porta principal aberta
+  10.2.12.10      80/HTTP, 443/HTTPS
+  10.2.12.20      22/SSH
+  10.2.12.30      25/SMTP, 110/POP3
+  10.2.12.40      20/FTP-DATA, 21/FTP, 23/Telnet
+  10.2.12.50      53/DNS
+  10.2.12.70      nenhuma porta principal aberta
+Hosts ativos: 7 | Tempo total: 4.08 s
+
+$ python3 scanner_multiprocessos.py 10.2.12.0/24        # 2 processos (os.cpu_count())
+=== Multiprocessos (workers=2) ===
+  10.2.12.1       nenhuma porta principal aberta
+  10.2.12.10      80/HTTP, 443/HTTPS
+  10.2.12.20      22/SSH
+  10.2.12.30      25/SMTP, 110/POP3
+  10.2.12.40      20/FTP-DATA, 21/FTP, 23/Telnet
+  10.2.12.50      53/DNS
+  10.2.12.70      nenhuma porta principal aberta
+Hosts ativos: 7 | Tempo total: 124.37 s
+
+# Conferencia: o host 10.2.12.60 tem HTTP aberto mas ignora ping
+$ ping -c1 -W1 10.2.12.60 -> sem resposta
+$ connect_ex(10.2.12.60:80) -> 0 (0 = porta aberta)

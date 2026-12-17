@@ -1,0 +1,6 @@
+    Protocol  : TLSv1.3
+    Verify return code: 0 (ok)
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Peer signature type: RSA-PSS
+Server Temp Key: X25519, 253 bits
+Verify return code: 0 (ok)

@@ -1,0 +1,22 @@
+Monothread      workers=1   exec 1:   247.71 s  hosts=7
+Monothread      workers=1   exec 2:   247.73 s  hosts=7
+Monothread      workers=1   exec 3:   247.72 s  hosts=7
+Multithread     workers=64  exec 1:     4.08 s  hosts=7
+Multithread     workers=64  exec 2:     4.09 s  hosts=7
+Multithread     workers=64  exec 3:     4.10 s  hosts=7
+Multiprocessos  workers=2   exec 1:   124.38 s  hosts=7
+Multiprocessos  workers=2   exec 2:   124.36 s  hosts=7
+Multiprocessos  workers=2   exec 3:   124.37 s  hosts=7
+Multithread     workers=2   exec 1:   124.33 s  hosts=7
+Multithread     workers=2   exec 2:   124.34 s  hosts=7
+Multithread     workers=2   exec 3:   124.33 s  hosts=7
+Multiprocessos  workers=64  exec 1:     4.22 s  hosts=7
+Multiprocessos  workers=64  exec 2:     4.22 s  hosts=7
+Multiprocessos  workers=64  exec 3:     4.21 s  hosts=7
+
+Configuracao                 media (s)   desvio  speedup  reducao
+Monothread (1)                  247.72     0.01    1.00x     0.0%
+Multithread (64)                  4.09     0.01   60.57x    98.3%
+Multiprocessos (2)              124.37     0.01    1.99x    49.8%
+Multithread (2)                 124.33     0.01    1.99x    49.8%
+Multiprocessos (64)               4.22     0.01   58.75x    98.3%

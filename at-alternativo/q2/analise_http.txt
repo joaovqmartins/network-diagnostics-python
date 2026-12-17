@@ -1,0 +1,69 @@
+Arquivo captura_http.pcap: 20 segmentos TCP unicos
+
+  #  origem -> destino flags  payload
+  1   45920 -> 8080    S            0
+  2    8080 -> 45920   SA           0
+  3   45920 -> 8080    A            0
+  4   45920 -> 8080    PA         152
+  5    8080 -> 45920   A            0
+  6    8080 -> 45920   PA         191
+  7   45920 -> 8080    A            0
+  8    8080 -> 45920   FA           0
+  9   45920 -> 8080    FA           0
+ 10    8080 -> 45920   A            0
+ 11   45928 -> 8080    S            0
+ 12    8080 -> 45928   SA           0
+ 13   45928 -> 8080    A            0
+ 14   45928 -> 8080    PA         198
+ 15    8080 -> 45928   A            0
+ 16    8080 -> 45928   PA         238
+ 17   45928 -> 8080    A            0
+ 18    8080 -> 45928   FA           0
+ 19   45928 -> 8080    FA           0
+ 20    8080 -> 45928   A            0
+
+--- conexao cliente:45920 C->S: 152 bytes | entropia 4.99 bits/byte ---
+   GET / HTTP/1.1
+   Host: 127.0.0.1:8080
+   User-Agent: cliente-DR4
+   Content-Type: application/x-www-form-urlencoded
+   Content-Length: 0
+   Connection: close
+   
+   
+
+--- conexao cliente:45920 S->C: 191 bytes | entropia 5.20 bits/byte ---
+   HTTP/1.1 200 OK
+   Server: DR4-socket
+   Content-Type: application/json; charset=utf-8
+   Content-Length: 66
+   Connection: close
+   
+   {"mensagem": "Ola do servidor DR4", "hora": "2026-12-16T22:30:47"}
+
+--- conexao cliente:45928 C->S: 198 bytes | entropia 5.20 bits/byte ---
+   POST /login HTTP/1.1
+   Host: 127.0.0.1:8080
+   User-Agent: cliente-DR4
+   Content-Type: application/x-www-form-urlencoded
+   Content-Length: 39
+   Connection: close
+   
+   usuario=joao.victor&senha=Infnet%402026
+
+--- conexao cliente:45928 S->C: 238 bytes | entropia 5.18 bits/byte ---
+   HTTP/1.1 200 OK
+   Server: DR4-socket
+   Content-Type: application/json; charset=utf-8
+   Content-Length: 112
+   Connection: close
+   
+   {"status": "autenticado", "usuario": "joao.victor", "token_sessao": "f3a9c2e17b8d4e05", "saldo": "R$ 12.345,67"}
+
+=== Busca por dados sensiveis nos bytes capturados ===
+   senha        : ENCONTRADO
+   Infnet       : ENCONTRADO
+   token_sessao : ENCONTRADO
+   saldo        : ENCONTRADO
+   usuario      : ENCONTRADO
+Entropia de todo o payload: 5.31 bits/byte (779 bytes)
